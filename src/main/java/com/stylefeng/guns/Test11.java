@@ -6,7 +6,7 @@ public class Test11 {
 		System.out.println("hello world  大家好!!! 大家下午好啊");
 		System.out.println("22222wwww");
 		System.out.println("22222qqqqqqqqqqqqqq");
-		System.out.println("########");
+		System.out.println("########666");
 	}
 
 }
