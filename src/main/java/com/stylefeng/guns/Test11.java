@@ -7,6 +7,7 @@ public class Test11 {
 		System.out.println("22222wwww");
 		System.out.println("22222qqqqqqqqqqqqqq");
 		System.out.println("555####888####666");
+		System.out.println("顶顶顶顶顶顶");
 	}
 
 }
