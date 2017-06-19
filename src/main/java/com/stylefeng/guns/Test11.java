@@ -18,7 +18,8 @@ public class Test11 {
 
 		System.out.println("555####888####666>>>>>>>>>>>>>>>>");
 		
-		System.out.println("可以了？tttt2222222222266666");
+		System.out.println("可以了？tttt2222225552222266666");
+		System.out.println("可以了？22222222222229999");
 
 
 	}
