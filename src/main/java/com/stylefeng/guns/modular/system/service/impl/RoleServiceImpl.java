@@ -3,9 +3,9 @@ package com.stylefeng.guns.modular.system.service.impl;
 import com.stylefeng.guns.core.util.Convert;
 import com.stylefeng.guns.modular.system.dao.RoleDao;
 import com.stylefeng.guns.modular.system.service.IRoleService;
-import com.stylefeng.guns.common.persistence.dao.RelationMapper;
+import com.stylefeng.guns.common.persistence.dao.RoleMenuMapper;
 import com.stylefeng.guns.common.persistence.dao.RoleMapper;
-import com.stylefeng.guns.common.persistence.model.Relation;
+import com.stylefeng.guns.common.persistence.model.RoleMenu;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,7 +21,7 @@ public class RoleServiceImpl implements IRoleService {
     RoleDao roleDao;
 
     @Resource
-    RelationMapper relationMapper;
+    RoleMenuMapper roleMenuMapper;
 
     @Override
     @Transactional(readOnly = false)
@@ -32,10 +32,10 @@ public class RoleServiceImpl implements IRoleService {
 
         // 添加新的权限
         for (Integer id : Convert.toIntArray(ids)) {
-            Relation relation = new Relation();
-            relation.setRoleid(roleId);
-            relation.setMenuid(id);
-            this.relationMapper.insert(relation);
+            RoleMenu roleMenu = new RoleMenu();
+            roleMenu.setRoleid(roleId);
+            roleMenu.setMenuid(id);
+            this.roleMenuMapper.insert(roleMenu);
         }
     }
 

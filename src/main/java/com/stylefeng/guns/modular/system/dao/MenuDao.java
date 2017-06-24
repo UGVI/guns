@@ -48,13 +48,13 @@ public interface MenuDao {
     List<ZTreeNode> menuTreeListByMenuIds(List<Integer> menuIds);
 
     /**
-     * 删除menu关联的relation
+     * 删除menu关联的role_menu
      *
      * @param menuId
      * @return
      * @date 2017年2月19日 下午4:10:59
      */
-    int deleteRelationByMenu(Integer menuId);
+    int deleteRoleMenuByMenuId(Integer menuId);
 
     /**
      * 获取资源url通过角色id

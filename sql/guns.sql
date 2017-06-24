@@ -213,10 +213,10 @@ INSERT INTO `operation_log` VALUES ('481', '业务日志', '清空登录日志',
 INSERT INTO `operation_log` VALUES ('482', '业务日志', '修改菜单', '1', 'com.stylefeng.guns.modular.system.controller.MenuController', 'edit', '2017-06-04 10:22:58', '成功', '菜单名称=分配角色跳转;;;字段名称:url地址,旧值:/role/role_assign,新值:/mgr/role_assign');
 
 -- ----------------------------
--- Table structure for relation
+-- Table structure for role_menu
 -- ----------------------------
-DROP TABLE IF EXISTS `relation`;
-CREATE TABLE `relation` (
+DROP TABLE IF EXISTS `role_menu`;
+CREATE TABLE `role_menu` (
   `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '主键',
   `menuid` int(11) DEFAULT NULL COMMENT '菜单id',
   `roleid` int(11) DEFAULT NULL COMMENT '角色id',
@@ -224,83 +224,83 @@ CREATE TABLE `relation` (
 ) ENGINE=InnoDB AUTO_INCREMENT=3679 DEFAULT CHARSET=utf8 COMMENT='角色和菜单关联表';
 
 -- ----------------------------
--- Records of relation
+-- Records of role_menu
 -- ----------------------------
-INSERT INTO `relation` VALUES ('3377', '105', '5');
-INSERT INTO `relation` VALUES ('3378', '106', '5');
-INSERT INTO `relation` VALUES ('3379', '107', '5');
-INSERT INTO `relation` VALUES ('3380', '108', '5');
-INSERT INTO `relation` VALUES ('3381', '109', '5');
-INSERT INTO `relation` VALUES ('3382', '110', '5');
-INSERT INTO `relation` VALUES ('3383', '111', '5');
-INSERT INTO `relation` VALUES ('3384', '112', '5');
-INSERT INTO `relation` VALUES ('3385', '113', '5');
-INSERT INTO `relation` VALUES ('3386', '114', '5');
-INSERT INTO `relation` VALUES ('3387', '115', '5');
-INSERT INTO `relation` VALUES ('3388', '116', '5');
-INSERT INTO `relation` VALUES ('3389', '117', '5');
-INSERT INTO `relation` VALUES ('3390', '118', '5');
-INSERT INTO `relation` VALUES ('3391', '119', '5');
-INSERT INTO `relation` VALUES ('3392', '120', '5');
-INSERT INTO `relation` VALUES ('3393', '121', '5');
-INSERT INTO `relation` VALUES ('3394', '122', '5');
-INSERT INTO `relation` VALUES ('3395', '150', '5');
-INSERT INTO `relation` VALUES ('3396', '151', '5');
-INSERT INTO `relation` VALUES ('3624', '105', '1');
-INSERT INTO `relation` VALUES ('3625', '106', '1');
-INSERT INTO `relation` VALUES ('3626', '107', '1');
-INSERT INTO `relation` VALUES ('3627', '108', '1');
-INSERT INTO `relation` VALUES ('3628', '109', '1');
-INSERT INTO `relation` VALUES ('3629', '110', '1');
-INSERT INTO `relation` VALUES ('3630', '111', '1');
-INSERT INTO `relation` VALUES ('3631', '112', '1');
-INSERT INTO `relation` VALUES ('3632', '113', '1');
-INSERT INTO `relation` VALUES ('3633', '165', '1');
-INSERT INTO `relation` VALUES ('3634', '166', '1');
-INSERT INTO `relation` VALUES ('3635', '167', '1');
-INSERT INTO `relation` VALUES ('3636', '114', '1');
-INSERT INTO `relation` VALUES ('3637', '115', '1');
-INSERT INTO `relation` VALUES ('3638', '116', '1');
-INSERT INTO `relation` VALUES ('3639', '117', '1');
-INSERT INTO `relation` VALUES ('3640', '118', '1');
-INSERT INTO `relation` VALUES ('3641', '162', '1');
-INSERT INTO `relation` VALUES ('3642', '163', '1');
-INSERT INTO `relation` VALUES ('3643', '164', '1');
-INSERT INTO `relation` VALUES ('3644', '119', '1');
-INSERT INTO `relation` VALUES ('3645', '120', '1');
-INSERT INTO `relation` VALUES ('3646', '121', '1');
-INSERT INTO `relation` VALUES ('3647', '122', '1');
-INSERT INTO `relation` VALUES ('3648', '150', '1');
-INSERT INTO `relation` VALUES ('3649', '151', '1');
-INSERT INTO `relation` VALUES ('3650', '128', '1');
-INSERT INTO `relation` VALUES ('3651', '134', '1');
-INSERT INTO `relation` VALUES ('3652', '158', '1');
-INSERT INTO `relation` VALUES ('3653', '159', '1');
-INSERT INTO `relation` VALUES ('3654', '130', '1');
-INSERT INTO `relation` VALUES ('3655', '131', '1');
-INSERT INTO `relation` VALUES ('3656', '135', '1');
-INSERT INTO `relation` VALUES ('3657', '136', '1');
-INSERT INTO `relation` VALUES ('3658', '137', '1');
-INSERT INTO `relation` VALUES ('3659', '152', '1');
-INSERT INTO `relation` VALUES ('3660', '153', '1');
-INSERT INTO `relation` VALUES ('3661', '154', '1');
-INSERT INTO `relation` VALUES ('3662', '132', '1');
-INSERT INTO `relation` VALUES ('3663', '138', '1');
-INSERT INTO `relation` VALUES ('3664', '139', '1');
-INSERT INTO `relation` VALUES ('3665', '140', '1');
-INSERT INTO `relation` VALUES ('3666', '155', '1');
-INSERT INTO `relation` VALUES ('3667', '156', '1');
-INSERT INTO `relation` VALUES ('3668', '157', '1');
-INSERT INTO `relation` VALUES ('3669', '133', '1');
-INSERT INTO `relation` VALUES ('3670', '160', '1');
-INSERT INTO `relation` VALUES ('3671', '161', '1');
-INSERT INTO `relation` VALUES ('3672', '141', '1');
-INSERT INTO `relation` VALUES ('3673', '142', '1');
-INSERT INTO `relation` VALUES ('3674', '143', '1');
-INSERT INTO `relation` VALUES ('3675', '144', '1');
-INSERT INTO `relation` VALUES ('3676', '148', '1');
-INSERT INTO `relation` VALUES ('3677', '145', '1');
-INSERT INTO `relation` VALUES ('3678', '149', '1');
+INSERT INTO `role_menu` VALUES ('3377', '105', '5');
+INSERT INTO `role_menu` VALUES ('3378', '106', '5');
+INSERT INTO `role_menu` VALUES ('3379', '107', '5');
+INSERT INTO `role_menu` VALUES ('3380', '108', '5');
+INSERT INTO `role_menu` VALUES ('3381', '109', '5');
+INSERT INTO `role_menu` VALUES ('3382', '110', '5');
+INSERT INTO `role_menu` VALUES ('3383', '111', '5');
+INSERT INTO `role_menu` VALUES ('3384', '112', '5');
+INSERT INTO `role_menu` VALUES ('3385', '113', '5');
+INSERT INTO `role_menu` VALUES ('3386', '114', '5');
+INSERT INTO `role_menu` VALUES ('3387', '115', '5');
+INSERT INTO `role_menu` VALUES ('3388', '116', '5');
+INSERT INTO `role_menu` VALUES ('3389', '117', '5');
+INSERT INTO `role_menu` VALUES ('3390', '118', '5');
+INSERT INTO `role_menu` VALUES ('3391', '119', '5');
+INSERT INTO `role_menu` VALUES ('3392', '120', '5');
+INSERT INTO `role_menu` VALUES ('3393', '121', '5');
+INSERT INTO `role_menu` VALUES ('3394', '122', '5');
+INSERT INTO `role_menu` VALUES ('3395', '150', '5');
+INSERT INTO `role_menu` VALUES ('3396', '151', '5');
+INSERT INTO `role_menu` VALUES ('3624', '105', '1');
+INSERT INTO `role_menu` VALUES ('3625', '106', '1');
+INSERT INTO `role_menu` VALUES ('3626', '107', '1');
+INSERT INTO `role_menu` VALUES ('3627', '108', '1');
+INSERT INTO `role_menu` VALUES ('3628', '109', '1');
+INSERT INTO `role_menu` VALUES ('3629', '110', '1');
+INSERT INTO `role_menu` VALUES ('3630', '111', '1');
+INSERT INTO `role_menu` VALUES ('3631', '112', '1');
+INSERT INTO `role_menu` VALUES ('3632', '113', '1');
+INSERT INTO `role_menu` VALUES ('3633', '165', '1');
+INSERT INTO `role_menu` VALUES ('3634', '166', '1');
+INSERT INTO `role_menu` VALUES ('3635', '167', '1');
+INSERT INTO `role_menu` VALUES ('3636', '114', '1');
+INSERT INTO `role_menu` VALUES ('3637', '115', '1');
+INSERT INTO `role_menu` VALUES ('3638', '116', '1');
+INSERT INTO `role_menu` VALUES ('3639', '117', '1');
+INSERT INTO `role_menu` VALUES ('3640', '118', '1');
+INSERT INTO `role_menu` VALUES ('3641', '162', '1');
+INSERT INTO `role_menu` VALUES ('3642', '163', '1');
+INSERT INTO `role_menu` VALUES ('3643', '164', '1');
+INSERT INTO `role_menu` VALUES ('3644', '119', '1');
+INSERT INTO `role_menu` VALUES ('3645', '120', '1');
+INSERT INTO `role_menu` VALUES ('3646', '121', '1');
+INSERT INTO `role_menu` VALUES ('3647', '122', '1');
+INSERT INTO `role_menu` VALUES ('3648', '150', '1');
+INSERT INTO `role_menu` VALUES ('3649', '151', '1');
+INSERT INTO `role_menu` VALUES ('3650', '128', '1');
+INSERT INTO `role_menu` VALUES ('3651', '134', '1');
+INSERT INTO `role_menu` VALUES ('3652', '158', '1');
+INSERT INTO `role_menu` VALUES ('3653', '159', '1');
+INSERT INTO `role_menu` VALUES ('3654', '130', '1');
+INSERT INTO `role_menu` VALUES ('3655', '131', '1');
+INSERT INTO `role_menu` VALUES ('3656', '135', '1');
+INSERT INTO `role_menu` VALUES ('3657', '136', '1');
+INSERT INTO `role_menu` VALUES ('3658', '137', '1');
+INSERT INTO `role_menu` VALUES ('3659', '152', '1');
+INSERT INTO `role_menu` VALUES ('3660', '153', '1');
+INSERT INTO `role_menu` VALUES ('3661', '154', '1');
+INSERT INTO `role_menu` VALUES ('3662', '132', '1');
+INSERT INTO `role_menu` VALUES ('3663', '138', '1');
+INSERT INTO `role_menu` VALUES ('3664', '139', '1');
+INSERT INTO `role_menu` VALUES ('3665', '140', '1');
+INSERT INTO `role_menu` VALUES ('3666', '155', '1');
+INSERT INTO `role_menu` VALUES ('3667', '156', '1');
+INSERT INTO `role_menu` VALUES ('3668', '157', '1');
+INSERT INTO `role_menu` VALUES ('3669', '133', '1');
+INSERT INTO `role_menu` VALUES ('3670', '160', '1');
+INSERT INTO `role_menu` VALUES ('3671', '161', '1');
+INSERT INTO `role_menu` VALUES ('3672', '141', '1');
+INSERT INTO `role_menu` VALUES ('3673', '142', '1');
+INSERT INTO `role_menu` VALUES ('3674', '143', '1');
+INSERT INTO `role_menu` VALUES ('3675', '144', '1');
+INSERT INTO `role_menu` VALUES ('3676', '148', '1');
+INSERT INTO `role_menu` VALUES ('3677', '145', '1');
+INSERT INTO `role_menu` VALUES ('3678', '149', '1');
 
 -- ----------------------------
 -- Table structure for role

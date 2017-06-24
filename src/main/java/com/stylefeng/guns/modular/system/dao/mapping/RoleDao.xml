@@ -16,7 +16,7 @@
 	</select>
 
 	<delete id="deleteRolesById">
-		delete from relation where roleid = #{roleId}
+		delete from role_menu where roleid = #{roleId}
 	</delete>
 
 	<select id="roleTreeList" resultType="com.stylefeng.guns.common.node.ZTreeNode">

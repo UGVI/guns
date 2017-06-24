@@ -32,8 +32,8 @@ public class MenuServiceImpl implements IMenuService {
         //删除菜单
         this.menuMapper.deleteById(menuId);
 
-        //删除关联的relation
-        this.menuDao.deleteRelationByMenu(menuId);
+        //删除关联的role_menu
+        this.menuDao.deleteRoleMenuByMenuId(menuId);
     }
 
     @Override

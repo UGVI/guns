@@ -2,6 +2,7 @@ package com.stylefeng.guns.common.persistence.model;
 
 import com.baomidou.mybatisplus.enums.IdType;
 import com.baomidou.mybatisplus.annotations.TableId;
+import com.baomidou.mybatisplus.annotations.TableName;
 import com.baomidou.mybatisplus.activerecord.Model;
 import java.io.Serializable;
 
@@ -13,7 +14,8 @@ import java.io.Serializable;
  * @author stylefeng
  * @since 2017-06-20
  */
-public class Relation extends Model<Relation> {
+@TableName("role_menu")
+public class RoleMenu extends Model<RoleMenu> {
 
     private static final long serialVersionUID = 1L;
 

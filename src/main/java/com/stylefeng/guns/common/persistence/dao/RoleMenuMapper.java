@@ -1,6 +1,6 @@
 package com.stylefeng.guns.common.persistence.dao;
 
-import com.stylefeng.guns.common.persistence.model.Relation;
+import com.stylefeng.guns.common.persistence.model.RoleMenu;
 import com.baomidou.mybatisplus.mapper.BaseMapper;
 
 /**
@@ -11,6 +11,6 @@ import com.baomidou.mybatisplus.mapper.BaseMapper;
  * @author stylefeng
  * @since 2017-06-20
  */
-public interface RelationMapper extends BaseMapper<Relation> {
+public interface RoleMenuMapper extends BaseMapper<RoleMenu> {
 
 }

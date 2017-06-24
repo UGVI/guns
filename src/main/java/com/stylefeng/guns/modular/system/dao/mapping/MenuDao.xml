@@ -23,7 +23,7 @@
 
 	<select id="getMenuIdsByRoleId" resultType="int">
 		select menuid from
-		relation where roleid = #{roleId}
+		role_menu where roleid = #{roleId}
 	</select>
 
 	<select id="menuTreeList" resultType="com.stylefeng.guns.common.node.ZTreeNode">
@@ -105,13 +105,13 @@
 		m1.id ASC
 	</select>
 
-	<delete id="deleteRelationByMenu">
-		delete from relation where menuid = #{menuId}
+	<delete id="deleteRoleMenuByMenuId">
+		delete from role_menu where menuid = #{menuId}
 	</delete>
 
 	<select id="getResUrlsByRoleId" resultType="string">
 		select url from
-		relation rel
+		role_menu rel
 		inner join menu m on rel.menuid = m.id
 		where rel.roleid = #{roleId}
 	</select>
@@ -146,7 +146,7 @@
 		SELECT
 		menuid
 		FROM
-		relation rela
+		role_menu rela
 		WHERE
 		rela.roleid IN
 		<foreach collection="list" index="index" item="i" open="(" separator="," close=")">
