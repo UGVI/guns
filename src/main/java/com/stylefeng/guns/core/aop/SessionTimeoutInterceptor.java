@@ -1,4 +1,4 @@
-package com.stylefeng.guns.core.intercept;
+package com.stylefeng.guns.core.aop;
 
 import com.stylefeng.guns.common.controller.BaseController;
 import com.stylefeng.guns.core.shiro.ShiroKit;

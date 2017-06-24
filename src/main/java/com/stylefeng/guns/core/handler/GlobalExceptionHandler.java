@@ -1,4 +1,4 @@
-package com.stylefeng.guns.core.aop;
+package com.stylefeng.guns.core.handler;
 
 import com.stylefeng.guns.common.constant.tips.ErrorTip;
 import com.stylefeng.guns.common.exception.BizExceptionEnum;
