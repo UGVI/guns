@@ -38,22 +38,7 @@
 
     <dependencies>
     
-    	<!--不适用默认的logback 记录日志引入 log4j 记录  -->
-    	 <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter</artifactId>
-        <exclusions>
-            <exclusion>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-starter-logging</artifactId>
-            </exclusion>
-        </exclusions>
-     </dependency>
-    <dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-log4j</artifactId>
-     <version>${log4j.version}</version>
-	</dependency>
+    	
 	
     
         <!--spring boot依赖-->

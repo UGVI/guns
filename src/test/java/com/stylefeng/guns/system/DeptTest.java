@@ -60,4 +60,7 @@ public class DeptTest extends BaseJunit {
         List<Map<String, Object>> list = this.deptDao.list("总公司");
         assertTrue(list.size() > 0);
     }
+    
+   
+    
 }

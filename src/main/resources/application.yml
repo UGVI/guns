@@ -61,7 +61,7 @@ spring:
       url: jdbc:mysql://127.0.0.1:3306/guns?autoReconnect=true&useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull
       username: root
       password: root
-      filters: log4j,wall,mergeStat
+      filters: log4j,wall,mergeStat     #  log4j 并不是配置 打印执行sql 而是 打印 慢查询 
 
 
 
@@ -79,3 +79,5 @@ spring:
       filters: log4j,wall,mergeStat
 
 
+  
+  
