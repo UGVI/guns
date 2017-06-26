@@ -48,8 +48,18 @@
     <logger name="org.springframework.web.servlet.DispatcherServlet">
     	 <level value="DEBUG" /> 
     	 <!--打印到对应的 日志文件里面  -->
-    	    <appender-ref ref="CONSOLE"/>  
+    	 <appender-ref ref="CONSOLE"/>  
+    	   
     </logger>
+    
+    
+     <logger name="org.springframework">
+    	 <level value="warn" /> 
+    	 <!--打印到对应的 日志文件里面  -->
+    	    <appender-ref ref="CONSOLE"/>  
+    	   
+    </logger>
+    
     
     
     
@@ -57,14 +67,36 @@
    <logger name="com.stylefeng.guns"> 
 	   <level value="DEBUG" /> 
     	 <!--打印到对应的 日志文件里面  -->
-    	<appender-ref ref="CONSOLE"/>  
+    	 <appender-ref ref="CONSOLE"/>   
+    	
 	</logger>
+	
+	 <logger name="org.apache">
+        <level value="WARN"/>
+        <appender-ref ref="CONSOLE"/>  
+       
+    </logger>
+    
+     <logger name="java.sql">
+       <level value="WARN"/>
+        <appender-ref ref="CONSOLE"/>   
+        
+    </logger>
+    
+    <logger name="org.mybatis">
+         <level value="WARN"/>
+        <appender-ref ref="CONSOLE"/> 
+       
+    </logger>
    
 	   
 	<logger name="com.alibaba.druid"> 
 	    <level value="DEBUG" /> 
-    	 <!--打印到对应的 日志文件里面  -->
-    	 <appender-ref ref="CONSOLE"/>   
+    	 <!--打印到对应的 日志文件里面,比如打印执行的SQL  -->
+    	 <appender-ref ref="CONSOLE"/>
+    	 
+    	
+		  
 	</logger>
 
 	
@@ -76,7 +108,7 @@
     <root>
         <priority value="warn"/>
         
-		 <appender-ref ref="CONSOLE"/>  
+		 <!-- <appender-ref ref="CONSOLE"/>   -->
 		
 		<appender-ref ref="WARN"/>
 		<appender-ref ref="ERROR"/>
