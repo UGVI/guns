@@ -107,9 +107,9 @@
   <!-- additivity属性为false，表示此loger的打印信息不再向上级传递,即比如 root ,就不会记录该级别的信息了
   	 默认是true 将信息给上级比如 root  -->
   
-  <!-- 这里将请求的地址等信息打印到控制台 -->
+  <!-- 这里将请求的地址等信息打印到控制台  ，开发使用 -->
   <logger name="org.springframework.web.servlet.DispatcherServlet"
-     level="DEBUG" additivity="true">  
+     level="DEBUG" additivity="true"   >  
     <appender-ref ref="STDOUT"/>  
     
   </logger> 
@@ -117,10 +117,10 @@
    <!--将项目开发的中的日志记录警告以上的也显示在控制台上，
    	可是不能改为debug,info 因为改了之后会把 简单的 sql语句也一起打印了出来了.
    	这种方式没有 mybatis-plus 配置文件的log-impl那种好  -->
-  <logger name="com.stylefeng.guns"
+ <!--  <logger name="com.stylefeng.guns"
      level="WARN" additivity="true">
     <appender-ref ref="STDOUT"/>   
-  </logger> 
+  </logger>  -->
   
   
   
@@ -135,7 +135,7 @@
   
   
   <!--下面是为了控制将异常也给打印到控制台  -->
-  <logger name="org.mybatis"
+<!--   <logger name="org.mybatis"
      level="WARN" additivity="true">  
     <appender-ref ref="STDOUT"/>  
     
@@ -163,14 +163,13 @@
      level="WARN" additivity="true">  
     <appender-ref ref="STDOUT"/>  
     
-  </logger>
+  </logger> -->
   
 
   <root level="WARN">  
-             
-    <!-- 
-    	为了不让控制台显示那么多 无用的 debug 代码所以 注释掉
-     <appender-ref ref="STDOUT" />    -->
+     
+     <!--  为了不让控制台显示那么多 无用的 debug 代码所以 注释掉, 测试环境可以考虑 将这个控制台的打印给注释掉         -->
+     <appender-ref ref="STDOUT" />    
      
      <appender-ref ref="FILEERROR" />   
      <appender-ref ref="FILWARN" />

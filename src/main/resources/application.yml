@@ -40,15 +40,27 @@ mybatis-plus:
   mapper-locations: classpath*:com/stylefeng/guns/**/mapping/*.xml
   typeAliasesPackage: com.stylefeng.guns.common.persistence.model
   global-config:
-    id-type: 1  #1:数据库ID自增   2:用户输入id   3:全局唯一id(IdWorker)   4:全局唯一ID(uuid)
-    db-column-underline: false
-    refresh-mapper: true
+    id-type: 2  #	 0:数据库ID自增           	 1:用户输入id   	2:全局唯一id(IdWorker)   3:全局唯一ID(uuid)
+    #字段策略 0:"忽略判断",1:"非 NULL 判断"),2:"非空判断"
+    field-strategy: 2
+    db-column-underline: false    #驼峰下划线转换
+    refresh-mapper: true  #刷新mapper 调试神器
+    #capital-mode: true  #数据库大写下划线转换
+    #序列接口实现类配置
+    #key-generator: com.baomidou.springboot.xxx
+    #逻辑删除配置
+    #logic-delete-value: 0
+    #logic-not-delete-value: 1
+    #自定义填充策略接口实现
+    #meta-object-handler: com.baomidou.springboot.xxx
+    #自定义SQL注入器
+    #sql-injector: com.baomidou.springboot.xxx
   configuration:
     map-underscore-to-camel-case: true
     cache-enabled: true #配置的缓存的全局开关
     lazyLoadingEnabled: true #延时加载的开关
     multipleResultSetsEnabled: true #开启的话，延时加载一个属性时会加载该对象全部属性，否则按需加载属性
-#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl #打印sql语句,调试用
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl #打印sql语句,调试用
 
 ---
 
