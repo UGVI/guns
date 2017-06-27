@@ -17,7 +17,7 @@ public class Dept extends Model<Dept> {
 
     private static final long serialVersionUID = 1L;
 
-	@TableId(value="id", type= IdType.AUTO)
+	@TableId(value="id", type= IdType.ID_WORKER)
 	private Integer id;
 	private Integer num;
 	private Integer pid;

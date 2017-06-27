@@ -137,7 +137,7 @@ public class ShiroConfig {
         hashMap.put("/login", "anon");
         hashMap.put("/global/sessionError", "anon");
         hashMap.put("/kaptcha", "anon");
-        hashMap.put("/**", "user");
+        hashMap.put("/**", "user");  // user 无参,表示必须存在用户,当登入操作时不做检查  
         shiroFilter.setFilterChainDefinitionMap(hashMap);
         return shiroFilter;
     }

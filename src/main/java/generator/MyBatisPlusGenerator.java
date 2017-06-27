@@ -36,7 +36,6 @@ public class MyBatisPlusGenerator {
         gc.setBaseColumnList(false);// XML columList
         gc.setAuthor("stylefeng");
        
-       
         mpg.setGlobalConfig(gc);
         
 
@@ -75,6 +74,7 @@ public class MyBatisPlusGenerator {
         pc.setService("TTT");       //本项目没用，生成之后删掉
         pc.setServiceImpl("TTT");   //本项目没用，生成之后删掉
         pc.setController("TTT");    //本项目没用，生成之后删掉
+        
         mpg.setPackageInfo(pc);
 
         // 注入自定义配置，可以在 VM 中使用 cfg.abc 设置的值

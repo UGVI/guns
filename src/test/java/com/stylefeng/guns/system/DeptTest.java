@@ -36,6 +36,7 @@ public class DeptTest extends BaseJunit {
         dept.setSimplename("测试");
         dept.setTips("测试tips");
         dept.setVersion(1);
+        
         Integer insert = deptMapper.insert(dept);
         assertEquals(insert, new Integer(1));
     }

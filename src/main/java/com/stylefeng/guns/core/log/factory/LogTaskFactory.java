@@ -21,6 +21,7 @@ import java.util.TimerTask;
  */
 public class LogTaskFactory {
 
+	
     private static Logger logger = Logger.getLogger(LogManager.class);
     private static LoginLogMapper loginLogMapper = Db.getMapper(LoginLogMapper.class);
     private static OperationLogMapper operationLogMapper = Db.getMapper(OperationLogMapper.class);

@@ -21,6 +21,9 @@ import com.stylefeng.guns.core.shiro.ShiroUser;
 import com.stylefeng.guns.core.support.CollectionKit;
 import com.stylefeng.guns.core.support.HttpKit;
 import com.stylefeng.guns.core.util.SpringContextHolder;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,6 +37,8 @@ import javax.servlet.http.HttpServletRequest;
 @DependsOn("springContextHolder")
 @Transactional(readOnly = true)
 public class PermissionCheckFactory implements ICheck {
+	
+	private final static Logger logger = LoggerFactory.getLogger(PermissionCheckFactory.class);
 
     public static ICheck me() {
         return SpringContextHolder.getBean(ICheck.class);
@@ -57,6 +62,7 @@ public class PermissionCheckFactory implements ICheck {
         HttpServletRequest request = HttpKit.getRequest();
         ShiroUser user = ShiroKit.getUser();
         if (null == user) {
+        	logger.error("====异常===该用户数据不存在！");
             return false;
         }
         String requestURI = request.getRequestURI().replace(ConfigListener.getConf().get("contextPath"), "");
@@ -67,6 +73,7 @@ public class PermissionCheckFactory implements ICheck {
         if (ShiroKit.hasPermission(requestURI)) {
             return true;
         }
+        logger.warn("=======该用户没有访问权限=="+requestURI);
         return false;
     }
 
