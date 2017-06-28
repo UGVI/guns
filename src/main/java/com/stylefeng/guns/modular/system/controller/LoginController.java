@@ -2,8 +2,6 @@ package com.stylefeng.guns.modular.system.controller;
 
 import com.google.code.kaptcha.Constants;
 import com.stylefeng.guns.common.controller.BaseController;
-import com.stylefeng.guns.common.exception.BizExceptionEnum;
-import com.stylefeng.guns.common.exception.BussinessException;
 import com.stylefeng.guns.common.exception.InvalidKaptchaException;
 import com.stylefeng.guns.common.node.MenuNode;
 import com.stylefeng.guns.common.persistence.dao.UserMapper;
@@ -14,8 +12,11 @@ import com.stylefeng.guns.core.shiro.ShiroKit;
 import com.stylefeng.guns.core.shiro.ShiroUser;
 import com.stylefeng.guns.core.util.ToolUtil;
 import com.stylefeng.guns.modular.system.dao.MenuDao;
+
 import org.apache.shiro.authc.UsernamePasswordToken;
 import org.apache.shiro.subject.Subject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -40,6 +41,8 @@ public class LoginController extends BaseController {
 
     @Autowired
     UserMapper userMapper;
+    
+    private static final Logger logger =LoggerFactory.getLogger(LoginController.class);
 
     /**
      * 跳转到主页
@@ -53,6 +56,10 @@ public class LoginController extends BaseController {
             model.addAttribute("tips", "该用户没有角色，无法登陆");
             return "/login.html";
         }
+        
+        logger.warn("=====免登录或者已经登录了====角色集id=========="+roleList.size());
+       
+        
         List<MenuNode> menus = menuDao.getMenusByRoleIds(roleList);
         List<MenuNode> titles = MenuNode.buildTitle(menus);
         model.addAttribute("titles", titles);
@@ -98,7 +105,7 @@ public class LoginController extends BaseController {
 
         Subject currentUser = ShiroKit.getSubject();
         UsernamePasswordToken token = new UsernamePasswordToken(username, password.toCharArray());
-        token.setRememberMe(true);
+        token.setRememberMe(true); //  在客户端产生 cookie rememberMe 的名称 
 
         currentUser.login(token);
 

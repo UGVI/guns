@@ -34,6 +34,7 @@ public class ShiroDbRealm extends AuthorizingRealm {
         User user = shiroFactory.user(token.getUsername());
         ShiroUser shiroUser = shiroFactory.shiroUser(user);
         SimpleAuthenticationInfo info = shiroFactory.info(shiroUser, user, super.getName());
+        logger.warn("========shiro登录认证===="+user.getName());
         return info;
     }
 

@@ -51,14 +51,16 @@ public class ShiroConfig {
      */
     @Bean
     public DefaultWebSessionManager defaultWebSessionManager(CacheManager cacheShiroManager, GunsProperties gunsProperties) {
-        DefaultWebSessionManager sessionManager = new DefaultWebSessionManager();
+        // 本质上 shiro 操作的 session 就是 http web session 的 
+    	DefaultWebSessionManager sessionManager = new DefaultWebSessionManager();
         sessionManager.setCacheManager(cacheShiroManager);
         sessionManager.setSessionValidationInterval(gunsProperties.getSessionValidationInterval() * 1000);
         sessionManager.setGlobalSessionTimeout(gunsProperties.getSessionInvalidateTime() * 1000);
         sessionManager.setDeleteInvalidSessions(true);
         sessionManager.setSessionValidationSchedulerEnabled(true);
         Cookie cookie = new SimpleCookie(ShiroHttpSession.DEFAULT_SESSION_ID_NAME);
-        cookie.setName("shiroCookie");
+        cookie.setName("shiroCookie"); // 修改默认的 session 的 名称  , 这里没有 设置  session的 cookie 生命周期，
+        	//默认就是 浏览器关闭时候或者服务器设置的 session 的时间
         cookie.setHttpOnly(true);
         sessionManager.setSessionIdCookie(cookie);
         return sessionManager;
@@ -102,6 +104,7 @@ public class ShiroConfig {
         SimpleCookie simpleCookie = new SimpleCookie("rememberMe");
         simpleCookie.setHttpOnly(true);
         simpleCookie.setMaxAge(7 * 24 * 60 * 60);//7天
+       
         return simpleCookie;
     }
 
