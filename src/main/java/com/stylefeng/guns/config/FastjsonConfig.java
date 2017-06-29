@@ -22,7 +22,7 @@ public class FastjsonConfig {
         FastJsonConfig fastJsonConfig = new FastJsonConfig();
         fastJsonConfig.setSerializerFeatures(
                 SerializerFeature.PrettyFormat,
-                SerializerFeature.WriteClassName,
+                SerializerFeature.WriteClassName,   // 将 类型也给表示出来在json 里面 ，比如  "@type":"com.stylefeng.guns.common.persistence.model.Dept"
                 SerializerFeature.WriteMapNullValue
         );
         fastJsonConfig.setDateFormat("yyyy-MM-dd HH:mm:ss");

@@ -88,4 +88,13 @@ public class Dept extends Model<Dept> {
 		return this.id;
 	}
 
+	@Override
+	public String toString() {
+		return "Dept [id=" + id + ", num=" + num + ", pid=" + pid
+				+ ", simplename=" + simplename + ", fullname=" + fullname
+				+ ", tips=" + tips + ", version=" + version + "]";
+	}
+	
+	
+
 }

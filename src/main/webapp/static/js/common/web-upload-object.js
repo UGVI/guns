@@ -42,7 +42,8 @@
 				accept : {
 					title : 'Images',
 					extensions : 'gif,jpg,jpeg,bmp,png',
-					mimeTypes : 'image/*'
+					//mimeTypes : 'image/*'  这个在谷歌下面有BUG 
+					mimeTypes : 'image/gif,image/jpg,image/jpeg,image/bmp,image/png'	
 				},
 				swf : Feng.ctxPath
 						+ '/static/css/plugins/webuploader/Uploader.swf',

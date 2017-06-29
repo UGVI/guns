@@ -14,6 +14,9 @@ import com.stylefeng.guns.core.log.LogObjectHolder;
 import com.stylefeng.guns.core.util.ToolUtil;
 import com.stylefeng.guns.modular.system.dao.DeptDao;
 import com.stylefeng.guns.modular.system.warpper.DeptWarpper;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -22,6 +25,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import javax.annotation.Resource;
+
 import java.util.List;
 import java.util.Map;
 
@@ -34,6 +38,8 @@ import java.util.Map;
 @Controller
 @RequestMapping("/dept")
 public class DeptController extends BaseController {
+	
+	private static final Logger logger =LoggerFactory.getLogger(DeptController.class);
 
     private String PREFIX = "/system/dept/";
 
@@ -42,6 +48,8 @@ public class DeptController extends BaseController {
 
     @Resource
     DeptMapper deptMapper;
+    
+    
 
     /**
      * 跳转到部门管理首页

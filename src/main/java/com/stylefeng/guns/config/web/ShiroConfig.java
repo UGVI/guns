@@ -136,6 +136,7 @@ public class ShiroConfig {
          *
          */
         Map<String, String> hashMap = new HashMap<>();
+        hashMap.put("/dept/test", "anon");
         hashMap.put("/static/**", "anon");
         hashMap.put("/login", "anon");
         hashMap.put("/global/sessionError", "anon");
