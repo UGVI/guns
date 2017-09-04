@@ -3,7 +3,7 @@ package com.stylefeng.guns.common.constant.dictmap.factory;
 import com.stylefeng.guns.common.constant.dictmap.base.AbstractDictMap;
 import com.stylefeng.guns.common.constant.dictmap.base.SystemDict;
 import com.stylefeng.guns.common.exception.BizExceptionEnum;
-import com.stylefeng.guns.common.exception.BussinessException;
+import com.stylefeng.guns.common.exception.BusinessException;
 
 /**
  * 字典的创建工厂
@@ -26,7 +26,7 @@ public class DictMapFactory {
                 Class<AbstractDictMap> clazz = (Class<AbstractDictMap>) Class.forName(basePath + className);
                 return clazz.newInstance();
             } catch (Exception e) {
-                throw new BussinessException(BizExceptionEnum.ERROR_CREATE_DICT);
+                throw new BusinessException(BizExceptionEnum.ERROR_CREATE_DICT);
             }
         }
     }

@@ -3,7 +3,7 @@ package com.stylefeng.guns.modular.system.controller;
 import com.stylefeng.guns.common.annotion.Permission;
 import com.stylefeng.guns.common.constant.Const;
 import com.stylefeng.guns.common.exception.BizExceptionEnum;
-import com.stylefeng.guns.common.exception.BussinessException;
+import com.stylefeng.guns.common.exception.BusinessException;
 import com.stylefeng.guns.core.base.controller.BaseController;
 import com.stylefeng.guns.core.template.config.ContextConfig;
 import com.stylefeng.guns.core.template.engine.SimpleTemplateEngine;
@@ -49,7 +49,7 @@ public class CodeController extends BaseController {
                       @RequestParam String bizEnName,
                       @RequestParam String path) {
         if (ToolUtil.isOneEmpty(bizChName, bizEnName)) {
-            throw new BussinessException(BizExceptionEnum.REQUEST_NULL);
+            throw new BusinessException(BizExceptionEnum.REQUEST_NULL);
         }
         ContextConfig contextConfig = new ContextConfig();
         contextConfig.setBizChName(bizChName);

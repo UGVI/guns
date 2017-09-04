@@ -6,7 +6,7 @@ import com.stylefeng.guns.common.annotion.Permission;
 import com.stylefeng.guns.common.constant.Const;
 import com.stylefeng.guns.common.constant.factory.ConstantFactory;
 import com.stylefeng.guns.common.exception.BizExceptionEnum;
-import com.stylefeng.guns.common.exception.BussinessException;
+import com.stylefeng.guns.common.exception.BusinessException;
 import com.stylefeng.guns.common.persistence.dao.DictMapper;
 import com.stylefeng.guns.common.persistence.model.Dict;
 import com.stylefeng.guns.core.base.controller.BaseController;
@@ -88,7 +88,7 @@ public class DictController extends BaseController {
     @ResponseBody
     public Object add(String dictName, String dictValues) {
         if (ToolUtil.isOneEmpty(dictName, dictValues)) {
-            throw new BussinessException(BizExceptionEnum.REQUEST_NULL);
+            throw new BusinessException(BizExceptionEnum.REQUEST_NULL);
         }
         this.dictService.addDict(dictName, dictValues);
         return SUCCESS_TIP;
@@ -124,7 +124,7 @@ public class DictController extends BaseController {
     @ResponseBody
     public Object update(Integer dictId, String dictName, String dictValues) {
         if (ToolUtil.isOneEmpty(dictId, dictName, dictValues)) {
-            throw new BussinessException(BizExceptionEnum.REQUEST_NULL);
+            throw new BusinessException(BizExceptionEnum.REQUEST_NULL);
         }
         dictService.editDict(dictId, dictName, dictValues);
         return super.SUCCESS_TIP;
