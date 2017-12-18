@@ -98,6 +98,8 @@ public interface IConstantFactory {
      */
     List<Dict> findInDict(Integer id);
 
+    List<Dict> findInDict(String name);
+
     /**
      * 获取被缓存的对象(用户删除业务)
      */

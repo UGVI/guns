@@ -286,6 +286,24 @@ public class ConstantFactory implements IConstantFactory {
         }
     }
 
+    @Override
+    public List<Dict> findInDict(String name) {
+        if (ToolUtil.isEmpty(name)) {
+            return null;
+        } else {
+            Dict temp = new Dict();
+            temp.setName(name);
+            Dict dict = this.dictMapper.selectOne(temp);
+            if (dict == null) {
+                return null;
+            } else {
+                EntityWrapper<Dict> wrapper = new EntityWrapper<>();
+                List<Dict> dicts = dictMapper.selectList(wrapper.eq("pid", dict.getId()));
+                return dicts;
+            }
+        }
+    }
+
     /**
      * 获取被缓存的对象(用户删除业务)
      */
@@ -305,7 +323,7 @@ public class ConstantFactory implements IConstantFactory {
 
         ArrayList<Integer> deptids = new ArrayList<>();
 
-        if(depts != null || depts.size() > 0){
+        if (depts != null || depts.size() > 0) {
             for (Dept dept : depts) {
                 deptids.add(dept.getId());
             }

@@ -7895,3 +7895,11 @@ body.skin-3 {
     background-color: #293846 !important;
     color: white !important;
 }
+
+.hr-line-dashed {
+    border-top: 1px dashed #e7eaec;
+    color: #ffffff;
+    background-color: #ffffff;
+    height: 1px;
+    margin: 15px 0;
+}
