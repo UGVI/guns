@@ -20,7 +20,7 @@
 @}else{
 @   btnType = btnCss;
 @}
-<button type="button" class="btn btn-${btnType} ${spaceCss}" onclick="${clickFun!}" id="${id!}">
-    <i class="fa ${icon}"></i>&nbsp;${name}
+<button type="button" class="btn btn-${btnType} ${spaceCss} fa ${icon}" onclick="${clickFun!}" id="${id!}">
+   &nbsp;${name}
 </button>
 

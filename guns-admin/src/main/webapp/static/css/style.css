@@ -682,6 +682,7 @@ body.canvas-menu.mini-navbar nav.navbar-static-side {
 
 .btn {
     border-radius: 3px;
+    padding:10px 12px;
 }
 
 .float-e-margins .btn {
