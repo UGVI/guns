@@ -113,4 +113,10 @@ public interface IConstantFactory {
      */
     List<Integer> getParentDeptIds(Integer deptid);
 
+    String getAppName();
+
+    String getAppLetter();
+
+
+    List<Dict> findInDict(String name);
 }

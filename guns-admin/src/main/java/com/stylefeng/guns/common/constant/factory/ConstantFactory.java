@@ -8,6 +8,7 @@ import com.stylefeng.guns.common.constant.state.ManagerStatus;
 import com.stylefeng.guns.common.constant.state.MenuStatus;
 import com.stylefeng.guns.common.persistence.dao.*;
 import com.stylefeng.guns.common.persistence.model.*;
+import com.stylefeng.guns.config.properties.GunsProperties;
 import com.stylefeng.guns.core.log.LogObjectHolder;
 import com.stylefeng.guns.core.support.StrKit;
 import com.stylefeng.guns.core.util.Convert;
@@ -329,5 +330,36 @@ public class ConstantFactory implements IConstantFactory {
         return parentDeptIds;
     }
 
+    @Override
+    public String getAppName() {
+        return SpringContextHolder.getBean(GunsProperties.class).getAppName();
+    }
+
+    @Override
+    public String getAppLetter() {
+        return SpringContextHolder.getBean(GunsProperties.class).getAppLetter();
+    }
+
+    @Override
+    public List<Dict> findInDict(String name) {
+        if (ToolUtil.isEmpty(name)) {
+            return null;
+        } else {
+            //根据名字找到id
+            Dict dict = new Dict();
+            dict.setName(name);
+            Integer id = dictMapper.selectOne(dict).getId();
+            if(null==id){
+                return null;
+            }
+            EntityWrapper<Dict> wrapper = new EntityWrapper<>();
+            List<Dict> dicts = dictMapper.selectList(wrapper.eq("pid", id));
+            if (dicts == null || dicts.size() == 0) {
+                return null;
+            } else {
+                return dicts;
+            }
+        }
+    }
 
 }

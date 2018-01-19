@@ -24,6 +24,14 @@
 											<div class="col-lg-4 col-sm-12">
 												<#NameCon id="name" name="用户名称" placeholder="帐号/姓名/手机号"/>
 											</div>
+											<div class="col-lg-4 col-sm-12">
+												<#DictCon id="sex" name="性别"  />
+											</div>
+
+											<div class="col-lg-4 col-sm-12">
+												<#LookupCon id="user" name="测试" dataUrl="/mgr/list" fields="account,name" fieldsName="账户,名称" paginationType="client" muti="true" callback="MgrUser.testCallback()"    />
+											</div>
+
 											<div class="col-lg-4 col-sm-6">
 												<#TimeCon id="beginTime" name="注册开始日期" isTime="false" pattern="YYYY-MM-DD"/>
 											</div>

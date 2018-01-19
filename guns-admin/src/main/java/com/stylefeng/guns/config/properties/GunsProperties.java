@@ -19,6 +19,9 @@ import static com.stylefeng.guns.core.util.ToolUtil.isEmpty;
 public class GunsProperties {
 
     public static final String PREFIX = "guns";
+    private String appName;
+
+    private String appLetter;
 
     private Boolean kaptchaOpen = false;
 
@@ -95,5 +98,21 @@ public class GunsProperties {
 
     public void setSessionValidationInterval(Integer sessionValidationInterval) {
         this.sessionValidationInterval = sessionValidationInterval;
+    }
+
+    public String getAppName() {
+        return appName;
+    }
+
+    public void setAppName(String appName) {
+        this.appName = appName;
+    }
+
+    public String getAppLetter() {
+        return appLetter;
+    }
+
+    public void setAppLetter(String appLetter) {
+        this.appLetter = appLetter;
     }
 }

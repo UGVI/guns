@@ -185,6 +185,7 @@ MgrUser.search = function () {
 
     queryData['deptid'] = MgrUser.deptid;
     queryData['name'] = $("#name").val();
+    queryData['sex'] = $("#sex").val();
     queryData['beginTime'] = $("#beginTime").val();
     queryData['endTime'] = $("#endTime").val();
 
@@ -195,6 +196,12 @@ MgrUser.onClickDept = function (e, treeId, treeNode) {
     MgrUser.deptid = treeNode.id;
     MgrUser.search();
 };
+
+MgrUser.testCallback=function(){
+
+    var obj = JSON.parse($("#userVal").val())
+    $("#user").val(obj[0].name)
+}
 
 $(function () {
     var defaultColunms = MgrUser.initColumn();

@@ -162,13 +162,13 @@ public class UserMgrController extends BaseController {
     @RequestMapping("/list")
     @Permission
     @ResponseBody
-    public Object list(@RequestParam(required = false) String name, @RequestParam(required = false) String beginTime, @RequestParam(required = false) String endTime, @RequestParam(required = false) Integer deptid) {
+    public Object list(@RequestParam(required = false) String name, @RequestParam(required = false) String beginTime, @RequestParam(required = false) String endTime, @RequestParam(required = false) Integer deptid ,@RequestParam(required = false) Integer sex) {
         if (ShiroKit.isAdmin()) {
-            List<Map<String, Object>> users = managerDao.selectUsers(null, name, beginTime, endTime, deptid);
+            List<Map<String, Object>> users = managerDao.selectUsers(null, name, beginTime, endTime, deptid,sex);
             return new UserWarpper(users).warp();
         } else {
             DataScope dataScope = new DataScope(ShiroKit.getDeptDataScope());
-            List<Map<String, Object>> users = managerDao.selectUsers(dataScope, name, beginTime, endTime, deptid);
+            List<Map<String, Object>> users = managerDao.selectUsers(dataScope, name, beginTime, endTime, deptid,sex);
             return new UserWarpper(users).warp();
         }
     }
