@@ -4,6 +4,7 @@ import com.google.code.kaptcha.Constants;
 import com.stylefeng.guns.common.exception.InvalidKaptchaException;
 import com.stylefeng.guns.common.persistence.dao.UserMapper;
 import com.stylefeng.guns.common.persistence.model.User;
+import com.stylefeng.guns.config.properties.GunsProperties;
 import com.stylefeng.guns.core.base.controller.BaseController;
 import com.stylefeng.guns.core.log.LogManager;
 import com.stylefeng.guns.core.log.factory.LogTaskFactory;
@@ -24,6 +25,8 @@ import org.springframework.web.bind.annotation.RequestMethod;
 
 import java.util.List;
 
+import javax.annotation.Resource;
+
 import static com.stylefeng.guns.core.support.HttpKit.getIp;
 
 /**
@@ -40,7 +43,9 @@ public class LoginController extends BaseController {
 
     @Autowired
     UserMapper userMapper;
-
+    
+    @Resource
+    private GunsProperties gunsProperties;
     /**
      * 跳转到主页
      */
@@ -102,7 +107,7 @@ public class LoginController extends BaseController {
         Subject currentUser = ShiroKit.getSubject();
         UsernamePasswordToken token = new UsernamePasswordToken(username, password.toCharArray());
 
-        if ("on".equals(remember)) {
+        if ("on".equals(remember)||(gunsProperties.getSpringSessionOpen())) {
             token.setRememberMe(true);
         } else {
             token.setRememberMe(false);
