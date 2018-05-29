@@ -167,9 +167,11 @@
 					target.formatData(data);
 					// 开始绘制
 					var rootNode = target.getRootNodes();
-					$.each(rootNode, function(i, item) {
-						target.handleNode(item, 1, tbody);
-					});
+					if(rootNode){
+						$.each(rootNode, function(i, item) {
+							target.handleNode(item, 1, tbody);
+						});
+					}
 					// 下边的操作主要是为了查询时让一些没有根节点的节点显示
 					$.each(data, function(i, item) {
 						if(!item.isShow){
