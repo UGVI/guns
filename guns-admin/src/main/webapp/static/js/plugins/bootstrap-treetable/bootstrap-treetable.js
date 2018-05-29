@@ -211,16 +211,18 @@
 							_code = tr.find("td[name='"+options.code+"']").text();
 						}
 						var _ls = target.find("tbody").find(".tg-"+_code);//下一级
-						var _flag = $(this).hasClass(options.expanderExpandedClass);
-						$.each(_ls, function(index, item) {
-							$(item).css("display",_flag?"none":"table");
-						});
-						if(_flag){
-							$(this).removeClass(options.expanderExpandedClass)
-							$(this).addClass(options.expanderCollapsedClass)
-						}else{
-							$(this).removeClass(options.expanderCollapsedClass)
-							$(this).addClass(options.expanderExpandedClass)
+						if(_ls&&_ls.length>0){
+							var _flag = $(this).hasClass(options.expanderExpandedClass);
+							$.each(_ls, function(index, item) {
+								$(item).css("display",_flag?"none":"table");
+							});
+							if(_flag){
+								$(this).removeClass(options.expanderExpandedClass)
+								$(this).addClass(options.expanderCollapsedClass)
+							}else{
+								$(this).removeClass(options.expanderCollapsedClass)
+								$(this).addClass(options.expanderExpandedClass)
+							}
 						}
 					});
 				},
