@@ -119,7 +119,11 @@ public class DictSelectorTag extends Tag {
         }else{
             //开启多选
             if("true".equals(multiple)){
-                html.append("<select multiple ");
+                if(list.size()>=searchnum) {
+                    html.append("<select multiple ");
+                }else{
+                    html.append("<select multiple=\"multiple\" size=\"10\" ");
+                }
             }else{
                 html.append("<select ");
             }
