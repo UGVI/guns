@@ -3,6 +3,7 @@ package com.stylefeng.guns.core.mutidatasource.aop;
 import com.stylefeng.guns.core.mutidatasource.DataSourceContextHolder;
 import com.stylefeng.guns.core.mutidatasource.annotion.DataSource;
 import com.stylefeng.guns.core.config.properties.MutiDataSourceProperties;
+import com.stylefeng.guns.core.util.AopTargetUtils;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.Around;
@@ -17,11 +18,10 @@ import org.springframework.core.Ordered;
 import java.lang.reflect.Method;
 
 /**
- * 多数据源切换的aop
- *
- * @author fengshuonan
- * @date 2017年3月5日 上午10:22:16
- */
+* @Description: 多数据源切换的aop
+* @author chenchen
+* @date 2018/7/4 11:19
+*/
 @Aspect
 public class MultiSourceExAop implements Ordered {
 
@@ -30,25 +30,16 @@ public class MultiSourceExAop implements Ordered {
     @Autowired
     MutiDataSourceProperties mutiDataSourceProperties;
 
-    @Pointcut(value = "@annotation(com.stylefeng.guns.core.mutidatasource.annotion.DataSource)")
-    private void cut() {
+    @Pointcut("@annotation(com.stylefeng.guns.core.mutidatasource.annotion.DataSource)||"
+            + "@within(com.stylefeng.guns.core.mutidatasource.annotion.DataSource)||"
+            + "(target(com.baomidou.mybatisplus.mapper.BaseMapper))")
+    private void pointCut() {
 
     }
 
-    @Around("cut()")
+    @Around("pointCut()")
     public Object around(ProceedingJoinPoint point) throws Throwable {
-
-        Signature signature = point.getSignature();
-        MethodSignature methodSignature = null;
-        if (!(signature instanceof MethodSignature)) {
-            throw new IllegalArgumentException("该注解只能用于方法");
-        }
-        methodSignature = (MethodSignature) signature;
-
-        Object target = point.getTarget();
-        Method currentMethod = target.getClass().getMethod(methodSignature.getName(), methodSignature.getParameterTypes());
-
-        DataSource datasource = currentMethod.getAnnotation(DataSource.class);
+        DataSource datasource = AopTargetUtils.getAnnoatation(point, DataSource.class);
         if (datasource != null) {
             DataSourceContextHolder.setDataSourceType(datasource.name());
             log.debug("设置数据源为：" + datasource.name());
@@ -64,7 +55,6 @@ public class MultiSourceExAop implements Ordered {
             DataSourceContextHolder.clearDataSourceType();
         }
     }
-
 
     /**
      * aop的顺序要早于spring的事务
