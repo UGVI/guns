@@ -32,6 +32,8 @@ public class GunsGeneratorConfig extends AbstractGeneratorConfig {
     protected void strategyConfig() {
         strategyConfig.setTablePrefix(new String[]{"sys_"});// 此处可以修改为您的表前缀
         strategyConfig.setNaming(NamingStrategy.underline_to_camel);
+        strategyConfig.setInclude(new String[] {"sys_station"}); // 需要生成的表
+        // strategyConfig.setExclude(new String[]{"test"}); // 排除生成的表
     }
 
     protected void packageConfig() {
