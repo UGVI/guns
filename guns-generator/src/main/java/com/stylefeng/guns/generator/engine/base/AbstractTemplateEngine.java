@@ -1,5 +1,6 @@
 package com.stylefeng.guns.generator.engine.base;
 
+import com.baomidou.mybatisplus.generator.config.GlobalConfig;
 import com.baomidou.mybatisplus.generator.config.po.TableInfo;
 import com.stylefeng.guns.generator.engine.config.*;
 
@@ -12,6 +13,7 @@ import com.stylefeng.guns.generator.engine.config.*;
 public class AbstractTemplateEngine {
 
     protected ContextConfig contextConfig;                //全局配置
+    protected GlobalConfig globalConfig;                  //全局信息
     protected ControllerConfig controllerConfig;          //控制器的配置
     protected PageConfig pageConfig;                      //页面的控制器
     protected DaoConfig daoConfig;                        //Dao配置
@@ -22,6 +24,9 @@ public class AbstractTemplateEngine {
     public void initConfig() {
         if (this.contextConfig == null) {
             this.contextConfig = new ContextConfig();
+        }
+        if (this.globalConfig == null) {
+            this.globalConfig = new GlobalConfig();
         }
         if (this.controllerConfig == null) {
             this.controllerConfig = new ControllerConfig();
@@ -70,6 +75,14 @@ public class AbstractTemplateEngine {
 
     public void setContextConfig(ContextConfig contextConfig) {
         this.contextConfig = contextConfig;
+    }
+
+    public GlobalConfig getGlobalConfig() {
+        return globalConfig;
+    }
+
+    public void setGlobalConfig(GlobalConfig globalConfig) {
+        this.globalConfig = globalConfig;
     }
 
     public ControllerConfig getControllerConfig() {

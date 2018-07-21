@@ -26,9 +26,9 @@ public class ControllerConfig {
         imports.add("org.springframework.ui.Model");
         imports.add("org.springframework.web.bind.annotation.PathVariable");
         imports.add("org.springframework.beans.factory.annotation.Autowired");
-        imports.add(contextConfig.getProPackage() + ".core.log.LogObjectHolder");
+        imports.add(contextConfig.getCoreBasePackage() + ".log.LogObjectHolder");
         imports.add("org.springframework.web.bind.annotation.RequestParam");
-        imports.add(contextConfig.getModelPackageName() + "." + contextConfig.getEntityName());
+        imports.add(contextConfig.getProPackage() + ".modular." + contextConfig.getModuleName() +".model." + contextConfig.getEntityName());
         imports.add(contextConfig.getProPackage() + ".modular." + contextConfig.getModuleName() + ".service" + ".I" + contextConfig.getEntityName() + "Service");
         this.imports = imports;
         this.packageName = contextConfig.getProPackage() + ".modular." + contextConfig.getModuleName() + ".controller";

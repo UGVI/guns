@@ -104,6 +104,7 @@ public abstract class AbstractGeneratorConfig {
         sqlConfig.setConnection(dataSourceConfig.getConn());
         GunsTemplateEngine.setSqlConfig(sqlConfig);
         GunsTemplateEngine.setTableInfo(tableInfo);
+        GunsTemplateEngine.setGlobalConfig(globalConfig);
         GunsTemplateEngine.start();
     }
 }

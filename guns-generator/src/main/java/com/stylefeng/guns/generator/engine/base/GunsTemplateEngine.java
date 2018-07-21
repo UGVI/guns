@@ -51,6 +51,7 @@ public abstract class GunsTemplateEngine extends AbstractTemplateEngine {
         template.binding("service", super.serviceConfig);
         template.binding("sqls", super.sqlConfig);
         template.binding("table", super.tableInfo);
+        template.binding("global", super.globalConfig);
     }
 
     protected void generateFile(String template, String filePath) {
