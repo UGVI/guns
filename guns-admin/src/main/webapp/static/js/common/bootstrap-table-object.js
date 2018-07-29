@@ -55,6 +55,19 @@
                     minimumCountColumns: 2,    	//最少允许的列数
                     clickToSelect: true,    	//是否启用点击选中行
                     searchOnEnterKey: true,		//设置为 true时，按回车触发搜索方法，否则自动触发搜索方法
+					responseHandler:function(res){
+                        if(res.total){
+                            return {
+                                "current": res.current,//当前页码
+                                "pages": res.pages, //总页数
+                                "total": res.total,//总条数
+                                "rows": res.records,  //数据
+                                "size": res.size //每页数量
+                            };
+                        }else{
+                            return res
+                        }
+                    },
                     columns: this.columns,		//列数组
                     pagination: true,			//是否显示分页条
                     height: this.height,
