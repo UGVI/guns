@@ -276,9 +276,9 @@ public class BeanKit {
      * @param bean bean对象
      * @return Map
      */
-    public static <T> List<Map<String, Object>> listToMapList(List<T> bean) {
+    public static <T> List<Map<String, Object>> listToMapList(List<T> beanList) {
         ArrayList<Map<String, Object>> maps = new ArrayList<>();
-        for (T t : bean) {
+        for (T bean : beanList) {
             maps.add(beanToMap(bean, false));
         }
         return maps;
