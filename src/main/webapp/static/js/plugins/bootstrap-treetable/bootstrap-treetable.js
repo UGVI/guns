@@ -7,7 +7,7 @@
  * @param options 存放了一些常量，例如展开和收缩的class
  */
 function extracted($, item, target, globalCollapsedFlag, options) {
-    var itemCodeName = $(item).find("td[name='code']").text();
+	var itemCodeName = $(item).find("td[name='"+options.code+"']").text();
     var subItems = target.find("tbody").find(".tg-" + itemCodeName);//下一级，改为下所有级别
 
     if (subItems.size() > 0) {
@@ -18,7 +18,7 @@ function extracted($, item, target, globalCollapsedFlag, options) {
     $.each(subItems, function (pIndex, pItem) {
 
         //如果是展开,判断当前箭头是开启还是关闭
-        var expander = $(item).find("td[name='name']").find(".treetable-expander");
+    	var expander = $(item).find("td:eq("+options.expandColumn+")").find(".treetable-expander");
         if (!globalCollapsedFlag) {
             var hasExpander = expander.hasClass(options.expanderExpandedClass);
             if (hasExpander) {
