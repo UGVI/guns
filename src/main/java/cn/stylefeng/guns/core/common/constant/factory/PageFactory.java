@@ -18,7 +18,7 @@ package cn.stylefeng.guns.core.common.constant.factory;
 import cn.stylefeng.guns.core.common.constant.state.Order;
 import cn.stylefeng.roses.core.util.HttpContext;
 import cn.stylefeng.roses.core.util.ToolUtil;
-import com.baomidou.mybatisplus.plugins.Page;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -45,22 +45,17 @@ public class PageFactory<T> {
         //asc或desc(升序或降序)
         String order = request.getParameter("order");
 
+
+        Page<T> page = new Page<>((offset / limit + 1), limit);
         //如果没有排序字段名称
         if (ToolUtil.isEmpty(sort)) {
-
-            Page<T> page = new Page<>((offset / limit + 1), limit);
-            page.setOpenSort(false);
-            return page;
-        } else {
-
-            //如果有排序字段
-            Page<T> page = new Page<>((offset / limit + 1), limit, sort);
-            if (Order.ASC.getDes().equals(order)) {
-                page.setAsc(true);
-            } else {
-                page.setAsc(false);
-            }
             return page;
         }
+        if (Order.ASC.getDes().equalsIgnoreCase(order)) {
+            page.setAsc(sort);
+        } else {
+            page.setDesc(sort);
+        }
+        return page;
     }
 }
