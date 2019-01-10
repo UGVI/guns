@@ -254,7 +254,7 @@ public class ConstantFactory implements IConstantFactory {
             wrapper = wrapper.eq("pid", dict.getId());
             List<Dict> dicts = dictMapper.selectList(wrapper);
             for (Dict item : dicts) {
-                if (item.getNum() != null && item.getNum().equals(val)) {
+                if (item.getCode() != null && item.getCode().equals(String.valueOf(val))) {
                     return item.getName();
                 }
             }
