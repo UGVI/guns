@@ -40,7 +40,7 @@ public class DictService extends ServiceImpl<DictMapper, Dict> {
      */
     public void addDict(DictDto dictDto) {
 
-        if (ToolUtil.isOneEmpty(dictDto, dictDto.getCode(), dictDto.getName())) {
+        if (dictDto == null || ToolUtil.isOneEmpty(dictDto.getCode(), dictDto.getName())) {
             throw new ServiceException(BizExceptionEnum.REQUEST_NULL);
         }
 

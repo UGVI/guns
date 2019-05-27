@@ -56,7 +56,7 @@ public class RoleService extends ServiceImpl<RoleMapper, Role> {
     @Transactional(rollbackFor = Exception.class)
     public void addRole(Role role) {
 
-        if (ToolUtil.isOneEmpty(role, role.getName(), role.getPid(), role.getDescription())) {
+        if (role == null || ToolUtil.isOneEmpty(role.getName(), role.getPid(), role.getDescription())) {
             throw new RequestEmptyException();
         }
 
@@ -74,7 +74,7 @@ public class RoleService extends ServiceImpl<RoleMapper, Role> {
     @Transactional(rollbackFor = Exception.class)
     public void editRole(RoleDto roleDto) {
 
-        if (ToolUtil.isOneEmpty(roleDto, roleDto.getName(), roleDto.getPid(), roleDto.getDescription())) {
+        if (roleDto == null || ToolUtil.isOneEmpty(roleDto.getName(), roleDto.getPid(), roleDto.getDescription())) {
             throw new RequestEmptyException();
         }
 
