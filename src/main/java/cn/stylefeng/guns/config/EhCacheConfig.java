@@ -48,6 +48,7 @@ public class EhCacheConfig {
     public EhCacheManagerFactoryBean ehcache() {
         EhCacheManagerFactoryBean ehCacheManagerFactoryBean = new EhCacheManagerFactoryBean();
         ehCacheManagerFactoryBean.setConfigLocation(new ClassPathResource("ehcache.xml"));
+        ehCacheManagerFactoryBean.setAcceptExisting(true);
         return ehCacheManagerFactoryBean;
     }
 }
