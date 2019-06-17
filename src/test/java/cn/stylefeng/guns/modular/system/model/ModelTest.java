@@ -14,7 +14,6 @@ public class ModelTest extends BaseJunit {
     @Test
     public void test() throws IllegalAccessException, InvocationTargetException, InstantiationException {
         testGetSetToStringHashEq(DeptDto.class);
-        testGetSetToStringHashEq(DictDto.class);
         testGetSetToStringHashEq(MenuDto.class);
         testGetSetToStringHashEq(RoleDto.class);
         testGetSetToStringHashEq(UserDto.class);

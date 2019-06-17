@@ -121,12 +121,6 @@ public class DeptServiceTest extends BaseJunit {
         deptService.treeviewNodes();
     }
 
-    @Test
-    public void list(){
-        given(deptMapper.list(any(Page.class), anyString(), anyString())).willReturn(new Page<>());
-
-        deptService.list("","1");
-    }
 
 
 }

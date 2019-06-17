@@ -68,37 +68,4 @@ public class DictControllerTest extends BaseJunit {
                 .andExpect(status().isOk());
     }
 
-    @Test
-    public void add() throws Exception {
-
-        Mockito.doNothing().when(dictService).addDict(any());
-
-        mockMvc.perform( get("/dict/add").param("name","testName") )
-                .andExpect(handler().handlerType(DictController.class))
-                .andExpect(handler().methodName("add"))
-                .andExpect(status().isOk());
-    }
-
-    @Test
-    public void list() throws Exception {
-
-        given(dictService.list(anyString())).willReturn(new Page<>());
-
-        mockMvc.perform( get("/dict/list").param("condition","test") )
-                .andExpect(handler().handlerType(DictController.class))
-                .andExpect(handler().methodName("list"))
-                .andExpect(status().isOk());
-    }
-
-    @Test
-    public void delete() throws Exception {
-
-        Mockito.doNothing().when(dictService).delteDict(any());
-
-        mockMvc.perform( get("/dict/delete").param("dictId","1") )
-                .andExpect(handler().handlerType(DictController.class))
-                .andExpect(handler().methodName("delete"))
-                .andExpect(status().isOk());
-    }
-
 }
