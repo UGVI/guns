@@ -38,7 +38,6 @@ public class BaseJunit {
     protected String token;
 
     protected String username = "admin";
-    protected String guestName = "user";
     protected String password = "111111";
 
     protected <T> void testGetSetToStringHashEq(Class<T> clazz) throws IllegalAccessException, InstantiationException, InvocationTargetException {

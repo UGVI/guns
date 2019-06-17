@@ -70,16 +70,6 @@ public class NoticeControllerTest extends BaseJunit {
     }
 
     @Test
-    public void hello() throws Exception {
-        given(noticeService.list()).willReturn(new ArrayList<>());
-
-        mockMvc.perform( get("/notice/hello"))
-                .andExpect(handler().handlerType(NoticeController.class))
-                .andExpect(handler().methodName("hello"))
-                .andExpect(status().isOk());
-    }
-
-    @Test
     public void list() throws Exception {
         given(noticeService.list(anyString())).willReturn(new Page<>());
 

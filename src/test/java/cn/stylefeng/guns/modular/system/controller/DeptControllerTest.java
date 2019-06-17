@@ -12,6 +12,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
+import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.test.mock.mockito.MockBean;
 
 import java.util.ArrayList;
@@ -39,7 +40,7 @@ public class DeptControllerTest extends BaseJunit {
     public void setup(){
         // Login
         this.currentUser = ShiroKit.getSubject();
-        this.currentUser.login(new UsernamePasswordToken(username, password.toCharArray()));
+        this.currentUser.login(new UsernamePasswordToken(username, password.toCharArray(), true));
     }
 
     @After

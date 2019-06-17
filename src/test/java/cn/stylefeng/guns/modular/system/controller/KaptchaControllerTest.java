@@ -43,24 +43,4 @@ public class KaptchaControllerTest extends BaseJunit {
                 .andExpect(handler().methodName("index"))
                 .andExpect(status().isOk());
     }
-
-    @Test
-    public void renderPicture() throws Exception {
-
-        String userDir = System.getProperty("user.dir");
-
-        given(gunsProperties.getFileUploadPath()).willReturn(userDir + "/src/main/webapp/assets/common/images/");
-
-        mockMvc.perform( get("/kaptcha/bg_login.png") )
-                .andExpect(handler().handlerType(KaptchaController.class))
-                .andExpect(handler().methodName("renderPicture"))
-                .andExpect(status().isOk());
-
-        // 找不到文件的时候
-
-        mockMvc.perform( get("/kaptcha/test.png") )
-                .andExpect(handler().handlerType(KaptchaController.class))
-                .andExpect(handler().methodName("renderPicture"))
-                .andExpect(status().is3xxRedirection());
-    }
 }

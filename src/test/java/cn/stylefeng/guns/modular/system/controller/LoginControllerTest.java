@@ -57,25 +57,6 @@ public class LoginControllerTest extends BaseJunit {
                 .andExpect(status().isOk());
     }
 
-    @Test
-    public void indexLogin() throws Exception {
-        this.destory();
-
-        // Login
-        this.currentUser = ShiroKit.getSubject();
-        this.currentUser.login(new UsernamePasswordToken(this.guestName, password.toCharArray(), true));
-
-        given(userService.getUserMenuNodes(anyList()))
-                .willReturn(new ArrayList<>());
-
-        mockMvc.perform( get("/") )
-                .andDo(res -> System.out.println(res.getResponse().getContentAsString()))
-                .andExpect(handler().handlerType(LoginController.class))
-                .andExpect(handler().methodName("index"))
-                .andExpect(status().is4xxClientError());
-
-        this.setup();
-    }
 
     @Test
     public void login() throws Exception {

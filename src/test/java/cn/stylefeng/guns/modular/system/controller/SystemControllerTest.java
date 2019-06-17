@@ -50,7 +50,7 @@ public class SystemControllerTest extends BaseJunit {
     public void console() throws Exception {
         mockMvc.perform( get("/system/welcome"))
                 .andExpect(handler().handlerType(SystemController.class))
-                .andExpect(handler().methodName("console"))
+                .andExpect(handler().methodName("welcome"))
                 .andExpect(status().isOk());
     }
 
