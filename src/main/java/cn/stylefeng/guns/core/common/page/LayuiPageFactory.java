@@ -15,6 +15,7 @@
  */
 package cn.stylefeng.guns.core.common.page;
 
+import cn.stylefeng.guns.core.common.constant.Const;
 import cn.stylefeng.roses.core.util.HttpContext;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -39,10 +40,12 @@ public class LayuiPageFactory {
         HttpServletRequest request = HttpContext.getRequest();
 
         //每页多少条数据
-        int limit = Integer.valueOf(request.getParameter("limit"));
+        String limitParam = request.getParameter("limit");
+        int limit = limitParam==null? Const.PAGE_LIMIT:Integer.valueOf(request.getParameter("limit"));
 
         //第几页
-        int page = Integer.valueOf(request.getParameter("page"));
+        String pageParam = request.getParameter("page");
+        int page = pageParam==null?1:Integer.valueOf(request.getParameter("page"));
 
         return new Page(page, limit);
     }
@@ -55,8 +58,10 @@ public class LayuiPageFactory {
      */
     public static LayuiPageInfo createPageInfo(IPage page) {
         LayuiPageInfo result = new LayuiPageInfo();
-        result.setCount(page.getTotal());
-        result.setData(page.getRecords());
+        if(page != null){
+            result.setCount(page.getTotal());
+            result.setData(page.getRecords());
+        }
         return result;
     }
 }
