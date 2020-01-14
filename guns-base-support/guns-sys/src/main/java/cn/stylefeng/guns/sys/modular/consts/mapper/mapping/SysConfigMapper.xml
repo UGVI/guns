@@ -26,37 +26,42 @@
     <select id="customList" resultType="cn.stylefeng.guns.sys.modular.consts.model.result.SysConfigResult" parameterType="cn.stylefeng.guns.sys.modular.consts.model.params.SysConfigParam">
         select
         <include refid="Base_Column_List"/>
-        from sys_config where 1 = 1
-        <if test="paramCondition.name != null and paramCondition.name != ''">
-            and name like CONCAT('%',#{paramCondition.name},'%')
-        </if>
-        <if test="paramCondition.code != null and paramCondition.code != ''">
-            and code like CONCAT('%',#{paramCondition.code},'%')
-        </if>
-        <if test="paramCondition.value != null and paramCondition.value != ''">
-            and value like CONCAT('%',#{paramCondition.value},'%')
-        </if>
-        <if test="paramCondition.remark != null and paramCondition.remark != ''">
-            and remark like CONCAT('%',#{paramCondition.remark},'%')
-        </if>
+        from sys_config
+        <where>
+            <if test="paramCondition.name != null and paramCondition.name != ''">
+                and name like CONCAT('%',#{paramCondition.name},'%')
+            </if>
+            <if test="paramCondition.code != null and paramCondition.code != ''">
+                and code like CONCAT('%',#{paramCondition.code},'%')
+            </if>
+            <if test="paramCondition.value != null and paramCondition.value != ''">
+                and value like CONCAT('%',#{paramCondition.value},'%')
+            </if>
+            <if test="paramCondition.remark != null and paramCondition.remark != ''">
+                and remark like CONCAT('%',#{paramCondition.remark},'%')
+            </if>
+        </where>
+
     </select>
 
     <select id="customMapList" resultType="map" parameterType="cn.stylefeng.guns.sys.modular.consts.model.params.SysConfigParam">
         select
         <include refid="Base_Column_List"/>
-        from sys_config where 1 = 1
-        <if test="paramCondition.name != null and paramCondition.name != ''">
-            and name like CONCAT('%',#{paramCondition.name},'%')
-        </if>
-        <if test="paramCondition.code != null and paramCondition.code != ''">
-            and code like CONCAT('%',#{paramCondition.code},'%')
-        </if>
-        <if test="paramCondition.value != null and paramCondition.value != ''">
-            and value like CONCAT('%',#{paramCondition.value},'%')
-        </if>
-        <if test="paramCondition.remark != null and paramCondition.remark != ''">
-            and remark like CONCAT('%',#{paramCondition.remark},'%')
-        </if>
+        from sys_config
+        <where>
+            <if test="paramCondition.name != null and paramCondition.name != ''">
+                and name like CONCAT('%',#{paramCondition.name},'%')
+            </if>
+            <if test="paramCondition.code != null and paramCondition.code != ''">
+                and code like CONCAT('%',#{paramCondition.code},'%')
+            </if>
+            <if test="paramCondition.value != null and paramCondition.value != ''">
+                and value like CONCAT('%',#{paramCondition.value},'%')
+            </if>
+            <if test="paramCondition.remark != null and paramCondition.remark != ''">
+                and remark like CONCAT('%',#{paramCondition.remark},'%')
+            </if>
+        </where>
     </select>
 
     <select id="customPageList" resultType="cn.stylefeng.guns.sys.modular.consts.model.result.SysConfigResult" parameterType="cn.stylefeng.guns.sys.modular.consts.model.params.SysConfigParam">
@@ -82,19 +87,22 @@
     <select id="customPageMapList" resultType="map" parameterType="cn.stylefeng.guns.sys.modular.consts.model.params.SysConfigParam">
         select
         <include refid="Base_Column_List"/>
-        from sys_config where 1 = 1
-        <if test="paramCondition.name != null and paramCondition.name != ''">
-            and name like CONCAT('%',#{paramCondition.name},'%')
-        </if>
-        <if test="paramCondition.code != null and paramCondition.code != ''">
-            and code like CONCAT('%',#{paramCondition.code},'%')
-        </if>
-        <if test="paramCondition.value != null and paramCondition.value != ''">
-            and value like CONCAT('%',#{paramCondition.value},'%')
-        </if>
-        <if test="paramCondition.remark != null and paramCondition.remark != ''">
-            and remark like CONCAT('%',#{paramCondition.remark},'%')
-        </if>
+        from sys_config
+        <where>
+            <if test="paramCondition.name != null and paramCondition.name != ''">
+                and name like CONCAT('%',#{paramCondition.name},'%')
+            </if>
+            <if test="paramCondition.code != null and paramCondition.code != ''">
+                and code like CONCAT('%',#{paramCondition.code},'%')
+            </if>
+            <if test="paramCondition.value != null and paramCondition.value != ''">
+                and value like CONCAT('%',#{paramCondition.value},'%')
+            </if>
+            <if test="paramCondition.remark != null and paramCondition.remark != ''">
+                and remark like CONCAT('%',#{paramCondition.remark},'%')
+            </if>
+        </where>
+
     </select>
 
 </mapper>

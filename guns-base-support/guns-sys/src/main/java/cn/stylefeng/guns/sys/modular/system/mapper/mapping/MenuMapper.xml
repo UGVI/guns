@@ -308,19 +308,25 @@
     <select id="getMenusLikePcodes" resultType="cn.stylefeng.guns.sys.modular.system.entity.Menu">
         select
         <include refid="Base_Column_List"></include>
-        from sys_menu where 1 = 1
-        <if test="code != null and code != ''">
-            and pcodes LIKE CONCAT('%$[',#{code},'$]%') escape '$'
-        </if>
+        from sys_menu
+        <where>
+            <if test="code != null and code != ''">
+                and pcodes LIKE CONCAT('%$[',#{code},'$]%') escape '$'
+            </if>
+        </where>
+
     </select>
 
     <select id="getMenusLikePcodes" resultType="cn.stylefeng.guns.sys.modular.system.entity.Menu" databaseId="oracle">
         select
         <include refid="Base_Column_List"></include>
-        from sys_menu where 1 = 1
-        <if test="code != null and code != ''">
-            and pcodes LIKE '%[' || #{code} || ']%'
-        </if>
+        from sys_menu
+        <where>
+            <if test="code != null and code != ''">
+                and pcodes LIKE '%[' || #{code} || ']%'
+            </if>
+        </where>
+
     </select>
 
     <select id="getMenusTypesByRoleIds" resultType="java.lang.String">

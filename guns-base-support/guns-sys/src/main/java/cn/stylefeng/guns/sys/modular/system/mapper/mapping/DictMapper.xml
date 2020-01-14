@@ -51,19 +51,25 @@
     <select id="likeParentIds" resultType="cn.stylefeng.guns.sys.modular.system.entity.Dict">
         select
         <include refid="Base_Column_List"></include>
-        from sys_dict where 1 = 1
-        <if test="dictId != null and dictId != ''">
-            and parent_ids LIKE CONCAT('%$[',#{dictId},'$]%') escape '$'
-        </if>
+        from sys_dict
+        <where>
+            <if test="dictId != null and dictId != ''">
+                and parent_ids LIKE CONCAT('%$[',#{dictId},'$]%') escape '$'
+            </if>
+        </where>
+
     </select>
 
     <select id="likeParentIds" resultType="cn.stylefeng.guns.sys.modular.system.entity.Dict" databaseId="oracle">
         select
         <include refid="Base_Column_List"></include>
-        from sys_dict where 1 = 1
-        <if test="dictId != null and dictId != ''">
-            and parent_ids LIKE '%$[' || #{dictId} || ']%'
-        </if>
+        from sys_dict
+        <where>
+            <if test="dictId != null and dictId != ''">
+                and parent_ids LIKE '%$[' || #{dictId} || ']%'
+            </if>
+        </where>
+
     </select>
 
 </mapper>
