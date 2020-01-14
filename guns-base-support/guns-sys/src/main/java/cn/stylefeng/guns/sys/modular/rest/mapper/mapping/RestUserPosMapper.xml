@@ -18,25 +18,25 @@
     <select id="customList" resultType="cn.stylefeng.guns.sys.modular.system.model.result.UserPosResult" parameterType="cn.stylefeng.guns.sys.modular.system.model.params.UserPosParam">
         select
         <include refid="Base_Column_List"/>
-        from sys_user_pos where 1 = 1
+        from sys_user_pos
     </select>
 
     <select id="customMapList" resultType="map" parameterType="cn.stylefeng.guns.sys.modular.system.model.params.UserPosParam">
         select
         <include refid="Base_Column_List"/>
-        from sys_user_pos where 1 = 1
+        from sys_user_pos
     </select>
 
     <select id="customPageList" resultType="cn.stylefeng.guns.sys.modular.system.model.result.UserPosResult" parameterType="cn.stylefeng.guns.sys.modular.system.model.params.UserPosParam">
         select
         <include refid="Base_Column_List"/>
-        from sys_user_pos where 1 = 1
+        from sys_user_pos
     </select>
 
     <select id="customPageMapList" resultType="map" parameterType="cn.stylefeng.guns.sys.modular.system.model.params.UserPosParam">
         select
         <include refid="Base_Column_List"/>
-        from sys_user_pos where 1 = 1
+        from sys_user_pos
     </select>
 
 </mapper>
