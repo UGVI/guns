@@ -1,10 +1,21 @@
 # Mysql数据库
+#spring:
+#  datasource:
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:mysql://localhost:3306/guns?autoReconnect=true&useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=CONVERT_TO_NULL&useSSL=false&serverTimezone=CTT&nullCatalogMeansCurrent=true
+#    username: root
+#    password: 123456
+#
+#    # 连接池大小根据实际情况调整
+#    max-active: 100
+#    max-pool-prepared-statement-per-connection-size: 100
+# Mssql数据库
 spring:
   datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/guns?autoReconnect=true&useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=CONVERT_TO_NULL&useSSL=false&serverTimezone=CTT&nullCatalogMeansCurrent=true
-    username: root
-    password: 123456
+    driverClassName: net.sourceforge.jtds.jdbc.Driver
+    url: jdbc:jtds:sqlserver://127.0.0.1:1433;DatabaseName=guns
+    username: sa
+    password: "!QAZxsw2"
 
     # 连接池大小根据实际情况调整
     max-active: 100
