@@ -12,7 +12,7 @@
  Target Server Version : 14003381
  File Encoding         : 65001
 
- Date: 25/04/2021 22:55:31
+ Date: 25/04/2021 23:37:10
 */
 
 
@@ -751,7 +751,7 @@ CREATE TABLE [dbo].[sys_database_info] (
   [username] nvarchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS  NOT NULL,
   [password] nvarchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS  NOT NULL,
   [remarks] nvarchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS  NULL,
-  [del_flag] char(1) COLLATE SQL_Latin1_General_CP1_CI_AS  NULL,
+  [del_flag] char(1) COLLATE SQL_Latin1_General_CP1_CI_AS DEFAULT ('N') NOT NULL,
   [create_time] datetime2(0)  NULL,
   [create_user] bigint  NULL,
   [update_time] datetime2(0)  NULL,
@@ -856,7 +856,7 @@ GO
 -- ----------------------------
 -- Records of sys_database_info
 -- ----------------------------
-INSERT INTO [dbo].[sys_database_info] ([db_id], [db_name], [jdbc_driver], [jdbc_url], [username], [password], [remarks], [del_flag], [create_time], [create_user], [update_time], [update_user]) VALUES ('1386313550872297474', 'guns', 'net.sourceforge.jtds.jdbc.Driver', 'jdbc:jtds:sqlserver://127.0.0.1:1433;DatabaseName=guns', 'root', '!QAZxsw2', '主数据源，项目启动数据源！', 'N', '2021-04-25 21:38:01', '', '', '')
+INSERT INTO [dbo].[sys_database_info] ([db_id], [db_name], [jdbc_driver], [jdbc_url], [username], [password], [remarks], [del_flag], [create_time], [create_user], [update_time], [update_user]) VALUES (N'1386342978583019522', N'master', N'net.sourceforge.jtds.jdbc.Driver', N'jdbc:jtds:sqlserver://127.0.0.1:1433;DatabaseName=guns', N'sa',N'!QAZxsw2', N'主数据源，项目启动数据源！', N'N', N'2021-04-25 23:34:57', NULL, NULL, NULL)
 GO
 
 
