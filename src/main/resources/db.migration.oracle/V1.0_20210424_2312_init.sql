@@ -11,7 +11,7 @@
  Target Server Version : 110200
  File Encoding         : 65001
 
- Date: 24/04/2021 23:05:10
+ Date: 25/04/2021 23:58:23
 */
 
 
@@ -342,7 +342,7 @@ CREATE TABLE "GUNS"."sys_database_info" (
   "username" NVARCHAR2(255) NOT NULL,
   "password" NVARCHAR2(255) NOT NULL,
   "remarks" NVARCHAR2(255),
-  "del_flag" NCHAR(1) NOT NULL,
+  "del_flag" NCHAR(1) DEFAULT 'N' NOT NULL,
   "create_time" DATE,
   "create_user" NUMBER(20,0),
   "update_time" DATE,
@@ -381,7 +381,7 @@ COMMENT ON TABLE "GUNS"."sys_database_info" IS '多数据源信息';
 -- ----------------------------
 -- Records of sys_database_info
 -- ----------------------------
-INSERT INTO "GUNS"."sys_database_info" VALUES ('1385258569163452418', 'guns', 'oracle.jdbc.OracleDriver', 'jdbc:oracle:thin:@127.0.0.1:1521:XE', 'guns', 'guns', '主数据源，项目启动数据源！', 'N', TO_DATE('2021-04-22 23:45:54', 'SYYYY-MM-DD HH24:MI:SS'), NULL, NULL, NULL);
+INSERT INTO "GUNS"."sys_database_info" VALUES ('1385258569163452418', 'master', 'oracle.jdbc.OracleDriver', 'jdbc:oracle:thin:@127.0.0.1:1521:XE', 'guns', 'guns', '主数据源，项目启动数据源！', 'N', TO_DATE('2021-04-22 23:45:54', 'SYYYY-MM-DD HH24:MI:SS'), NULL, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for sys_dict

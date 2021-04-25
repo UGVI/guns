@@ -12,7 +12,7 @@
  Target Server Version : 120000
  File Encoding         : 65001
 
- Date: 24/04/2021 23:04:13
+ Date: 26/04/2021 00:03:52
 */
 
 
@@ -269,7 +269,7 @@ CREATE TABLE "public"."sys_database_info" (
   "username" varchar(255) COLLATE "pg_catalog"."default" NOT NULL,
   "password" varchar(255) COLLATE "pg_catalog"."default" NOT NULL,
   "remarks" varchar(255) COLLATE "pg_catalog"."default",
-  "del_flag" char(1) COLLATE "pg_catalog"."default" NOT NULL,
+  "del_flag" char(1) COLLATE "pg_catalog"."default" NOT NULL DEFAULT 'N'::bpchar,
   "create_time" timestamp(6),
   "create_user" int8,
   "update_time" timestamp(6),
@@ -293,7 +293,7 @@ COMMENT ON TABLE "public"."sys_database_info" IS '多数据源信息';
 -- ----------------------------
 -- Records of sys_database_info
 -- ----------------------------
-INSERT INTO "public"."sys_database_info" VALUES (1385258569163452418, 'guns', 'org.postgresql.Driver', 'jdbc:postgresql://127.0.0.1:54322/guns', 'postgres', '123456', '主数据源，项目启动数据源！', 'N', '2021-04-22 23:45:54', NULL, NULL, NULL);
+INSERT INTO "public"."sys_database_info" VALUES (1385258569163452418, 'master', 'org.postgresql.Driver', 'jdbc:postgresql://127.0.0.1:54322/guns', 'postgres', '123456', '主数据源，项目启动数据源！', 'N', '2021-04-22 23:45:54', NULL, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for sys_dict
