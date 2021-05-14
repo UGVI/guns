@@ -30,28 +30,14 @@ CREATE TABLE "public"."flyway_schema_history" (
   "installed_by" varchar(100) COLLATE "pg_catalog"."default" NOT NULL,
   "installed_on" timestamp(6) NOT NULL,
   "execution_time" int4 NOT NULL,
-  "success" int2 NOT NULL
+  "success" int4 NOT NULL
 )
 ;
 
 -- ----------------------------
 -- Records of flyway_schema_history
 -- ----------------------------
-INSERT INTO "public"."flyway_schema_history" VALUES (1, '1.0.20210214.1017', 'init', 'SQL', 'V1.0_20210214_1017__init.sql', 1002617339, 'root', '2021-04-22 15:45:31', 3179, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (2, '1.0.20210222.2148', 'update role menu', 'SQL', 'V1.0_20210222_2148__update_role_menu.sql', -1918309027, 'root', '2021-04-22 15:45:32', 1215, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (3, '1.0.20210227.2219', 'add dict', 'SQL', 'V1.0_20210227_2219__add_dict.sql', -456161786, 'root', '2021-04-22 15:45:32', 18, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (4, '1.0.20210303.2229', 'add email config', 'SQL', 'V1.0_20210303_2229__add_email_config.sql', 195535377, 'root', '2021-04-22 15:45:33', 23, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (5, '1.0.20210304.2231', 'update xss config', 'SQL', 'V1.0_20210304_2231__update_xss_config.sql', -2111835642, 'root', '2021-04-22 15:45:33', 6, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (6, '1.0.20210315.1635', 'alter sys config', 'SQL', 'V1.0_20210315_1635__alter_sys_config.sql', -1168111302, 'root', '2021-04-22 15:45:33', 75, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (7, '1.0.20210323.2216', 'alter sys menu', 'SQL', 'V1.0_20210323_2216__alter_sys_menu.sql', 1511325168, 'root', '2021-04-22 15:45:33', 94, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (8, '1.0.20210323.2237', 'del menu record', 'SQL', 'V1.0_20210323_2237__del_menu_record.sql', -308210003, 'root', '2021-04-22 15:45:33', 15, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (9, '1.0.20210325.1120', 'update menu record', 'SQL', 'V1.0_20210325_1120__update_menu_record.sql', -786761708, 'root', '2021-04-22 15:45:33', 73, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (10, '1.0.20210325.2126', 'alter user org', 'SQL', 'V1.0_20210325_2126__alter_user_org.sql', -1907780153, 'root', '2021-04-22 15:45:33', 80, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (11, '1.0.20210401.1842', 'update menus router', 'SQL', 'V1.0_20210401_1842__update_menus_router.sql', -176556074, 'root', '2021-04-22 15:45:33', 237, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (12, '1.0.20210406.1730', 'add menu', 'SQL', 'V1.0_20210406_1730__add_menu.sql', -1568855255, 'root', '2021-04-22 15:45:33', 6, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (13, '1.0.20210407.1411', 'alter user', 'SQL', 'V1.0_20210407_1411__alter_user.sql', -469021636, 'root', '2021-04-22 15:45:33', 88, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (14, '1.0.20210408.1402', 'drop position index', 'SQL', 'V1.0_20210408_1402__drop_position_index.sql', 1736159574, 'root', '2021-04-22 15:45:34', 39, 1);
-INSERT INTO "public"."flyway_schema_history" VALUES (15, '1.0.20210409.2112', 'alter sys timers', 'SQL', 'V1.0_20210409_2112__alter_sys_timers.sql', 1169743773, 'root', '2021-04-22 15:45:34', 84, 1);
+INSERT INTO "public"."flyway_schema_history" VALUES (1, '1.0.20210424.2157', 'init', 'SQL', 'V1.0_20210424_2157__init.sql', 1002617339, 'root', '2021-04-24 15:45:31', 3179, 1);
 
 -- ----------------------------
 -- Table structure for hr_organization
@@ -1879,7 +1865,7 @@ INSERT INTO "public"."sys_user_role" VALUES (1339554696976781379, 13395504679396
 -- Indexes structure for table flyway_schema_history
 -- ----------------------------
 CREATE INDEX "flyway_schema_history_s_idx" ON "public"."flyway_schema_history" USING btree (
-  "success" "pg_catalog"."int2_ops" ASC NULLS LAST
+  "success" "pg_catalog"."int4_ops" ASC NULLS LAST
 );
 
 -- ----------------------------
