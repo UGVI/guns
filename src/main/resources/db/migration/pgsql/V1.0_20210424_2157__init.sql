@@ -19,25 +19,36 @@
 -- ----------------------------
 -- Table structure for flyway_schema_history
 -- ----------------------------
-DROP TABLE IF EXISTS "public"."flyway_schema_history";
-CREATE TABLE "public"."flyway_schema_history" (
-  "installed_rank" int4 NOT NULL,
-  "version" varchar(50) COLLATE "pg_catalog"."default",
-  "description" varchar(200) COLLATE "pg_catalog"."default" NOT NULL,
-  "type" varchar(20) COLLATE "pg_catalog"."default" NOT NULL,
-  "script" varchar(1000) COLLATE "pg_catalog"."default" NOT NULL,
-  "checksum" int4,
-  "installed_by" varchar(100) COLLATE "pg_catalog"."default" NOT NULL,
-  "installed_on" timestamp(6) NOT NULL,
-  "execution_time" int4 NOT NULL,
-  "success" int4 NOT NULL
-)
-;
+-- DROP TABLE IF EXISTS "public"."flyway_schema_history";
+-- CREATE TABLE "public"."flyway_schema_history" (
+--   "installed_rank" int4 NOT NULL,
+--   "version" varchar(50) COLLATE "pg_catalog"."default",
+--   "description" varchar(200) COLLATE "pg_catalog"."default" NOT NULL,
+--   "type" varchar(20) COLLATE "pg_catalog"."default" NOT NULL,
+--   "script" varchar(1000) COLLATE "pg_catalog"."default" NOT NULL,
+--   "checksum" int4,
+--   "installed_by" varchar(100) COLLATE "pg_catalog"."default" NOT NULL,
+--   "installed_on" timestamp(6) NOT NULL,
+--   "execution_time" int4 NOT NULL,
+--   "success" int4 NOT NULL
+-- )
+-- ;
+--
+-- -- ----------------------------
+-- -- Indexes structure for table flyway_schema_history
+-- -- ----------------------------
+-- CREATE INDEX "flyway_schema_history_s_idx" ON "public"."flyway_schema_history" USING btree (
+--   success "pg_catalog"."int4_ops" ASC NULLS LAST
+-- );
+-- ----------------------------
+-- Primary Key structure for table flyway_schema_history
+-- ----------------------------
+-- ALTER TABLE "public"."flyway_schema_history" ADD CONSTRAINT "flyway_schema_history_pkey" PRIMARY KEY ("installed_rank");
 
 -- ----------------------------
 -- Records of flyway_schema_history
 -- ----------------------------
-INSERT INTO "public"."flyway_schema_history" VALUES (1, '1.0.20210424.2157', 'init', 'SQL', 'V1.0_20210424_2157__init.sql', 1002617339, 'root', '2021-04-24 15:45:31', 3179, 1);
+-- INSERT INTO "public"."flyway_schema_history" VALUES (1, '1.0.20210424.2157', 'init', 'SQL', 'V1.0_20210424_2157__init.sql', 1002617339, 'root', '2021-04-24 15:45:31', 3179, 1);
 
 -- ----------------------------
 -- Table structure for hr_organization
@@ -1860,18 +1871,6 @@ COMMENT ON TABLE "public"."sys_user_role" IS '用户角色关联';
 -- Records of sys_user_role
 -- ----------------------------
 INSERT INTO "public"."sys_user_role" VALUES (1339554696976781379, 1339550467939639299, 1339550467939639303, '2020-12-17 20:57:31', NULL, NULL, NULL);
-
--- ----------------------------
--- Indexes structure for table flyway_schema_history
--- ----------------------------
-CREATE INDEX "flyway_schema_history_s_idx" ON "public"."flyway_schema_history" USING btree (
-  "success" "pg_catalog"."int4_ops" ASC NULLS LAST
-);
-
--- ----------------------------
--- Primary Key structure for table flyway_schema_history
--- ----------------------------
-ALTER TABLE "public"."flyway_schema_history" ADD CONSTRAINT "flyway_schema_history_pkey" PRIMARY KEY ("installed_rank");
 
 -- ----------------------------
 -- Primary Key structure for table hr_organization
