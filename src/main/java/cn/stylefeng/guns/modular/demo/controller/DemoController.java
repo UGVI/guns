@@ -37,6 +37,14 @@ public class DemoController {
         return new SuccessResponseData();
     }
 
+
+    @GetResource(name = "示例方法", path = "/json/AA")
+    public ResponseData AAAA() {
+        demoService.demoService();
+        return new SuccessResponseData();
+    }
+
+
     /**
      * 示例加密方法
      * <p>
