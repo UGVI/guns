@@ -17,7 +17,7 @@ public class ProjectStartApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(ProjectStartApplication.class, args);
-        log.info(ProjectStartApplication.class.getSimpleName() + " is success!");
+        log.info(ProjectStartApplication.class.getSimpleName() + " 运行成功！");
     }
 
 }
