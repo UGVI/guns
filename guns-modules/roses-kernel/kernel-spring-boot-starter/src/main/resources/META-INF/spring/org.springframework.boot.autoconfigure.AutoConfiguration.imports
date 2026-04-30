@@ -20,3 +20,5 @@ cn.stylefeng.roses.kernel.email.starter.ProjectEmailAutoConfiguration
 cn.stylefeng.roses.kernel.event.starter.EventAutoConfiguration
 
 cn.stylefeng.roses.kernel.log.starter.ProjectLogAutoConfiguration
+
+cn.stylefeng.roses.kernel.scanner.starter.ProjectResourceAutoConfiguration
