@@ -27,6 +27,9 @@
 
         <!--文件的拓展模块-->
         <module>kernel-d-file</module>
+
+        <!--Groovy动态代码执行-->
+        <module>kernel-d-groovy</module>
     </modules>
 
 </project>
