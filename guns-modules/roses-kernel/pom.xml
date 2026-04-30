@@ -25,6 +25,8 @@
         <!--AI交互和响应式的基本规范-->
         <module>kernel-d-ai-reactor</module>
 
+        <!--基础SDK模块-->
+        <module>kernel-d-base</module>
     </modules>
 
     <dependencies>
