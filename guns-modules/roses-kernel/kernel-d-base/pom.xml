@@ -52,6 +52,12 @@
             <artifactId>mail</artifactId>
         </dependency>
 
+        <!--拼音工具类-->
+        <dependency>
+            <groupId>com.belerweb</groupId>
+            <artifactId>pinyin4j</artifactId>
+        </dependency>
+
         <!-- Redis可选依赖，项目不一定用Redis -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
