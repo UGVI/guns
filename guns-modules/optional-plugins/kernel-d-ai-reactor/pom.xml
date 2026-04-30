@@ -6,7 +6,7 @@
 
     <parent>
         <groupId>com.javaguns.roses</groupId>
-        <artifactId>roses-kernel</artifactId>
+        <artifactId>optional-plugins</artifactId>
         <version>8.3.6</version>
         <relativePath>../pom.xml</relativePath>
     </parent>

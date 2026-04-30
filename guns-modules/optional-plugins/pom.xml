@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.javaguns</groupId>
+        <artifactId>guns-modules</artifactId>
+        <version>8.3.6</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <groupId>com.javaguns.roses</groupId>
+    <artifactId>optional-plugins</artifactId>
+
+    <packaging>pom</packaging>
+
+    <name>optional-plugins</name>
+    <description>可选的插件，一般默认不会引用，除非有特殊需要时候引入即可</description>
+
+    <modules>
+        <!--AI交互和响应式的基本规范-->
+        <module>kernel-d-ai-reactor</module>
+    </modules>
+
+</project>
