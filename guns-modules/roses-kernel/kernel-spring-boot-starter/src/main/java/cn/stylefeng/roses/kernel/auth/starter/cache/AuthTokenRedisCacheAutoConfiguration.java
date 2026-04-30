@@ -31,9 +31,9 @@ import cn.stylefeng.roses.kernel.auth.session.cache.logintoken.RedisLoginTokenCa
 import cn.stylefeng.roses.kernel.auth.session.cache.loginuser.RedisLoginUserCache;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
 import cn.stylefeng.roses.kernel.cache.redis.util.CreateRedisTemplateUtil;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 
@@ -46,7 +46,7 @@ import java.util.Set;
  * @author fengshuonan
  * @since 2020/11/30 22:16
  */
-@Configuration
+@AutoConfiguration
 @ConditionalOnClass(name = "org.springframework.data.redis.connection.RedisConnectionFactory")
 public class AuthTokenRedisCacheAutoConfiguration {
 

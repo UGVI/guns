@@ -34,9 +34,9 @@ import cn.stylefeng.roses.kernel.auth.session.cache.catoken.MemoryCaClientTokenC
 import cn.stylefeng.roses.kernel.auth.session.cache.logintoken.MemoryLoginTokenCache;
 import cn.stylefeng.roses.kernel.auth.session.cache.loginuser.MemoryLoginUserCache;
 import cn.stylefeng.roses.kernel.cache.api.CacheOperatorApi;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClass;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 
 import java.util.Set;
 
@@ -49,7 +49,7 @@ import static cn.stylefeng.roses.kernel.cache.api.constants.CacheConstants.NONE_
  * @author fengshuonan
  * @since 2020/11/30 22:16
  */
-@Configuration
+@AutoConfiguration
 @ConditionalOnMissingClass("org.springframework.data.redis.connection.RedisConnectionFactory")
 public class AuthTokenMemoryCacheAutoConfiguration {
 

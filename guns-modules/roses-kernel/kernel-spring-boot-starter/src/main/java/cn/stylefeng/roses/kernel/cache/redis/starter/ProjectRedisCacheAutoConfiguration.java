@@ -31,7 +31,6 @@ import cn.stylefeng.roses.kernel.cache.redis.util.CreateRedisTemplateUtil;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.serializer.RedisSerializer;
@@ -42,7 +41,7 @@ import org.springframework.data.redis.serializer.RedisSerializer;
  * @author fengshuonan
  * @since 2021/1/31 20:33
  */
-@Configuration
+@AutoConfiguration
 @ConditionalOnClass(name = "org.springframework.data.redis.connection.RedisConnectionFactory")
 public class ProjectRedisCacheAutoConfiguration {
 

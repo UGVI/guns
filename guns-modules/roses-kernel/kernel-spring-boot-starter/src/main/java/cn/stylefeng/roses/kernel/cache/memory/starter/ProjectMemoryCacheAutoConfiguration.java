@@ -29,9 +29,9 @@ import cn.hutool.cache.impl.TimedCache;
 import cn.stylefeng.roses.kernel.cache.api.constants.CacheConstants;
 import cn.stylefeng.roses.kernel.cache.memory.operator.DefaultMemoryCacheOperator;
 import cn.stylefeng.roses.kernel.cache.memory.operator.DefaultStringMemoryCacheOperator;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClass;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 
 /**
  * 基于内存缓存的默认配置
@@ -39,7 +39,7 @@ import org.springframework.context.annotation.Configuration;
  * @author fengshuonan
  * @since 2021/1/31 20:32
  */
-@Configuration
+@AutoConfiguration
 @ConditionalOnMissingClass("org.springframework.data.redis.connection.RedisConnectionFactory")
 public class ProjectMemoryCacheAutoConfiguration {
 

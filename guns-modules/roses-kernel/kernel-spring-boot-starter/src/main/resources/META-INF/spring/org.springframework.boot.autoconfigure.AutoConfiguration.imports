@@ -1,3 +1,11 @@
+cn.stylefeng.roses.kernel.auth.starter.AuthAutoConfiguration
+cn.stylefeng.roses.kernel.auth.starter.cache.AuthTokenMemoryCacheAutoConfiguration
+cn.stylefeng.roses.kernel.auth.starter.cache.AuthTokenRedisCacheAutoConfiguration
+cn.stylefeng.roses.kernel.auth.starter.PasswordRsaPropAutoConfiguration
+
+cn.stylefeng.roses.kernel.cache.memory.starter.ProjectMemoryCacheAutoConfiguration
+cn.stylefeng.roses.kernel.cache.redis.starter.ProjectRedisCacheAutoConfiguration
+
 cn.stylefeng.roses.kernel.db.starter.ProjectDruidPropertiesAutoConfiguration
 cn.stylefeng.roses.kernel.db.starter.ProjectMyBatisPlusAutoConfiguration
 cn.stylefeng.roses.kernel.db.starter.ProjectDruidMonitorAutoConfiguration
