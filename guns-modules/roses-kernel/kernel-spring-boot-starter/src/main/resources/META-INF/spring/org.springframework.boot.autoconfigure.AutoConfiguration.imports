@@ -14,3 +14,5 @@ cn.stylefeng.roses.kernel.db.starter.ProjectTranAutoConfiguration
 cn.stylefeng.roses.kernel.db.starter.ProjectTenantAutoConfiguration
 
 cn.stylefeng.roses.kernel.dsctn.starter.DataSourceContainerAutoConfiguration
+
+cn.stylefeng.roses.kernel.email.starter.ProjectEmailAutoConfiguration
