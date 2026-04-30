@@ -27,6 +27,10 @@
 
         <!--基础SDK模块-->
         <module>kernel-d-base</module>
+
+        <!--核心包的自动装配-->
+        <module>kernel-spring-boot-starter</module>
+
     </modules>
 
     <dependencies>
