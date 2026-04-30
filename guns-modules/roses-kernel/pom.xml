@@ -19,9 +19,6 @@
     <description>Roses是开源项目Guns的核心包</description>
 
     <modules>
-        <!--规则模块，开发规则-->
-        <module>kernel-a-rule</module>
-
         <!--基础SDK模块-->
         <module>kernel-d-base</module>
 
@@ -35,10 +32,10 @@
 
     <dependencies>
 
-        <!-- spring boot基础依赖 -->
+        <!-- spring boot基础web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter</artifactId>
+            <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
         <!-- jackson注解，枚举上加的 -->

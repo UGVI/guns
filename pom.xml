@@ -212,6 +212,13 @@
                 <version>${pinyin4j.version}</version>
             </dependency>
 
+            <!--国密算法的支持-->
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcprov-jdk15to18</artifactId>
+                <version>${bcprov.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 

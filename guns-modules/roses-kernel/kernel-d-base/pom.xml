@@ -58,6 +58,12 @@
             <artifactId>pinyin4j</artifactId>
         </dependency>
 
+        <!--国密算法的支持-->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk15to18</artifactId>
+        </dependency>
+
         <!-- Redis可选依赖，项目不一定用Redis -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
