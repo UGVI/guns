@@ -30,3 +30,5 @@ cn.stylefeng.roses.kernel.security.starter.cache.SecurityMemoryCacheAutoConfigur
 cn.stylefeng.roses.kernel.security.starter.cache.SecurityRedisCacheAutoConfiguration
 
 cn.stylefeng.roses.kernel.timer.starter.TimerAutoConfiguration
+
+cn.stylefeng.roses.kernel.validator.starter.ProjectValidatorAutoConfiguration
