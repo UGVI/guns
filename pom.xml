@@ -15,7 +15,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.10</version>
+        <version>3.5.14</version>
     </parent>
 
     <modules>
@@ -23,7 +23,7 @@
         <module>guns-modules</module>
 
         <!--Guns项目主项目，在这里写业务-->
-        <module>main-project</module>
+<!--        <module>main-project</module>-->
     </modules>
 
     <properties>
