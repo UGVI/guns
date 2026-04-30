@@ -22,3 +22,9 @@ cn.stylefeng.roses.kernel.event.starter.EventAutoConfiguration
 cn.stylefeng.roses.kernel.log.starter.ProjectLogAutoConfiguration
 
 cn.stylefeng.roses.kernel.scanner.starter.ProjectResourceAutoConfiguration
+
+cn.stylefeng.roses.kernel.security.starter.ProjectSecurityAutoConfiguration
+cn.stylefeng.roses.kernel.security.starter.CounterAutoConfiguration
+cn.stylefeng.roses.kernel.security.starter.CaptchaAutoConfiguration
+cn.stylefeng.roses.kernel.security.starter.cache.SecurityMemoryCacheAutoConfiguration
+cn.stylefeng.roses.kernel.security.starter.cache.SecurityRedisCacheAutoConfiguration
