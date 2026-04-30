@@ -26,7 +26,6 @@ package cn.stylefeng.roses.kernel.auth.starter;
 
 import cn.stylefeng.roses.kernel.auth.api.pojo.auth.PwdRsaSecretProperties;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 
@@ -48,7 +47,6 @@ public class PasswordRsaPropAutoConfiguration {
      */
     @Bean
     @ConfigurationProperties(prefix = "guns.password.rsa")
-    @ConditionalOnMissingBean(PwdRsaSecretProperties.class)
     public PwdRsaSecretProperties pwdRsaSecretProperties() {
         return new PwdRsaSecretProperties();
     }

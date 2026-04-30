@@ -41,9 +41,8 @@ import cn.stylefeng.roses.kernel.jwt.JwtTokenOperator;
 import cn.stylefeng.roses.kernel.jwt.api.JwtApi;
 import cn.stylefeng.roses.kernel.jwt.api.pojo.config.JwtConfig;
 import jakarta.annotation.Resource;
-import org.springframework.boot.autoconfigure.AutoConfiguration;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
 import java.util.Set;
 
@@ -54,7 +53,7 @@ import java.util.Set;
  * @author fengshuonan
  * @since 2020/11/30 22:16
  */
-@AutoConfiguration
+@Configuration
 public class AuthAutoConfiguration {
 
     @Resource
@@ -67,7 +66,6 @@ public class AuthAutoConfiguration {
      * @since 2020/12/1 14:40
      */
     @Bean
-    @ConditionalOnMissingBean(JwtApi.class)
     public JwtApi jwtApi() {
 
         JwtConfig jwtConfig = new JwtConfig();
@@ -86,7 +84,6 @@ public class AuthAutoConfiguration {
      * @since 2020/12/21 17:45
      */
     @Bean
-    @ConditionalOnMissingBean(PasswordStoredEncryptApi.class)
     public PasswordStoredEncryptApi passwordStoredEncryptApi() {
         return new BcryptPasswordStoredEncrypt();
     }
@@ -98,7 +95,6 @@ public class AuthAutoConfiguration {
      * @since 2020/12/21 17:45
      */
     @Bean
-    @ConditionalOnMissingBean(PasswordTransferEncryptApi.class)
     public PasswordTransferEncryptApi passwordTransferEncryptApi() {
         return new RsaPasswordTransferEncrypt(pwdRsaSecretProperties.getPublicKey(), pwdRsaSecretProperties.getPrivateKey());
     }
@@ -112,7 +108,6 @@ public class AuthAutoConfiguration {
      * @since 2020/11/30 22:17
      */
     @Bean
-    @ConditionalOnMissingBean(SessionManagerApi.class)
     public SessionManagerApi sessionManagerApi(CacheOperatorApi<LoginUser> loginUserCache,
                                                CacheOperatorApi<Set<String>> allPlaceLoginTokenCache) {
         Long sessionExpiredSeconds = AuthConfigExpander.getSessionExpiredSeconds();
@@ -126,7 +121,6 @@ public class AuthAutoConfiguration {
      * @since 2021/3/30 11:32
      */
     @Bean
-    @ConditionalOnMissingBean(ClearInvalidLoginUserCacheTimer.class)
     public ClearInvalidLoginUserCacheTimer clearInvalidLoginUserCacheTimer(CacheOperatorApi<LoginUser> loginUserCache,
                                                                            CacheOperatorApi<Set<String>> allPlaceLoginTokenCache) {
         return new ClearInvalidLoginUserCacheTimer(loginUserCache, allPlaceLoginTokenCache);
@@ -139,7 +133,6 @@ public class AuthAutoConfiguration {
      * @since 2023/9/1 0:52
      */
     @Bean
-    @ConditionalOnMissingBean(TenantCodeGetApi.class)
     public TenantCodeGetApi tenantCodeGetApi() {
         return new DefaultTenantCodeProvider();
     }
