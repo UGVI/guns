@@ -5,44 +5,20 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.10</version>
+        <groupId>com.javaguns</groupId>
+        <artifactId>guns-project</artifactId>
+        <version>8.3.6</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <groupId>com.javaguns.guns</groupId>
-    <artifactId>guns</artifactId>
-    <version>8.3.5</version>
+    <artifactId>main-project</artifactId>
 
-    <name>guns</name>
+    <name>guns-main-project</name>
     <description>Guns主项目</description>
 
     <packaging>jar</packaging>
 
-    <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <java.version>17</java.version>
-        <mysql-connector-java.version>8.0.33</mysql-connector-java.version>
-        <roses.kernel.version>8.3.5</roses.kernel.version>
-        <flyway.version>7.1.1</flyway.version>
-    </properties>
-
     <dependencies>
-
-        <!--系统管理基础业务-->
-        <dependency>
-            <groupId>com.javaguns.roses</groupId>
-            <artifactId>system-spring-boot-starter</artifactId>
-            <version>${roses.kernel.version}</version>
-        </dependency>
-
-        <!--缓存，默认增加内存缓存-->
-        <dependency>
-            <groupId>com.javaguns.roses</groupId>
-            <artifactId>cache-spring-boot-starter-memory</artifactId>
-            <version>${roses.kernel.version}</version>
-        </dependency>
 
         <!--数据库驱动,可根据自己需要自行删减-->
         <dependency>
@@ -88,73 +64,7 @@
                     </excludes>
                 </configuration>
             </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
-                <configuration>
-                    <release>17</release>
-                    <source>17</source>
-                    <target>17</target>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-source-plugin</artifactId>
-                <version>3.3.1</version>
-                <configuration>
-                    <attach>true</attach>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>attach-sources</id>
-                        <goals>
-                            <goal>jar</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
         </plugins>
-        <resources>
-            <resource>
-                <directory>src/main/webapp</directory>
-                <filtering>false</filtering>
-            </resource>
-            <resource>
-                <directory>src/main/resources</directory>
-                <filtering>true</filtering>
-            </resource>
-            <resource>
-                <directory>src/main/java</directory>
-                <includes>
-                    <include>**/*.xml</include>
-                </includes>
-            </resource>
-        </resources>
     </build>
-
-    <profiles>
-        <profile>
-            <id>local</id>
-            <properties>
-                <spring.active>local</spring.active>
-            </properties>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-        </profile>
-        <profile>
-            <id>dev</id>
-            <properties>
-                <spring.active>dev</spring.active>
-            </properties>
-        </profile>
-        <profile>
-            <id>prod</id>
-            <properties>
-                <spring.active>prod</spring.active>
-            </properties>
-        </profile>
-    </profiles>
 
 </project>
