@@ -21,6 +21,10 @@
     <modules>
         <!--规则模块，开发规则-->
         <module>kernel-a-rule</module>
+
+        <!--AI交互和响应式的基本规范-->
+        <module>kernel-d-ai-reactor</module>
+
     </modules>
 
     <dependencies>
