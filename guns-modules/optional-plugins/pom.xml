@@ -24,6 +24,9 @@
 
         <!--阿里云Email发送-->
         <module>kernel-d-email-aliyun</module>
+
+        <!--文件的拓展模块-->
+        <module>kernel-d-file</module>
     </modules>
 
 </project>
