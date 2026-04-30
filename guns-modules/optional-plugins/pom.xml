@@ -25,6 +25,9 @@
         <!--阿里云Email发送-->
         <module>kernel-d-email-aliyun</module>
 
+        <!--Excel发送和接收-->
+        <module>kernel-d-excel</module>
+
         <!--文件的拓展模块-->
         <module>kernel-d-file</module>
 

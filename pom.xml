@@ -198,6 +198,13 @@
                 <version>${oshi.version}</version>
             </dependency>
 
+            <!--EasyExcel-->
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>easyexcel</artifactId>
+                <version>${easy.excel.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
