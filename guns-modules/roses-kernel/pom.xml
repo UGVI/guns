@@ -28,6 +28,9 @@
         <!--基础SDK模块-->
         <module>kernel-d-base</module>
 
+        <!--基础业务模块-->
+        <module>kernel-s-business</module>
+
         <!--核心包的自动装配-->
         <module>kernel-spring-boot-starter</module>
 

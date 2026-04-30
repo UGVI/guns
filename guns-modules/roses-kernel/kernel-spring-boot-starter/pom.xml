@@ -20,13 +20,6 @@
 
     <dependencies>
 
-        <!-- 开发规则 -->
-        <dependency>
-            <groupId>com.javaguns.roses</groupId>
-            <artifactId>kernel-a-rule</artifactId>
-            <version>${guns.version}</version>
-        </dependency>
-
         <!-- 基础SDK -->
         <dependency>
             <groupId>com.javaguns.roses</groupId>
