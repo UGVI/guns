@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.javaguns</groupId>
+        <artifactId>guns-project</artifactId>
+        <version>8.3.6</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>guns-modules</artifactId>
+
+    <name>guns-modules</name>
+    <description>Guns的核心模块和其他模块</description>
+
+    <packaging>pom</packaging>
+
+    <modules>
+        <!-- Guns企业版插件，现已全部开源 -->
+        <module>enterprise-plugins</module>
+
+        <!-- Guns的基础业务支撑包，原Roses核心包 -->
+        <module>roses-kernel</module>
+    </modules>
+
+</project>
