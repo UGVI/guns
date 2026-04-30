@@ -33,6 +33,10 @@
 
         <!--Groovy动态代码执行-->
         <module>kernel-d-groovy</module>
+
+        <!--sms短信发送的模块-->
+        <module>kernel-d-sms</module>
+
     </modules>
 
 </project>
