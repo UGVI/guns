@@ -18,3 +18,5 @@ cn.stylefeng.roses.kernel.dsctn.starter.DataSourceContainerAutoConfiguration
 cn.stylefeng.roses.kernel.email.starter.ProjectEmailAutoConfiguration
 
 cn.stylefeng.roses.kernel.event.starter.EventAutoConfiguration
+
+cn.stylefeng.roses.kernel.log.starter.ProjectLogAutoConfiguration
