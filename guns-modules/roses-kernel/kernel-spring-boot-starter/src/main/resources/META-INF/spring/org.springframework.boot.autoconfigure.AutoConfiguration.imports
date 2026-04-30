@@ -28,3 +28,5 @@ cn.stylefeng.roses.kernel.security.starter.CounterAutoConfiguration
 cn.stylefeng.roses.kernel.security.starter.CaptchaAutoConfiguration
 cn.stylefeng.roses.kernel.security.starter.cache.SecurityMemoryCacheAutoConfiguration
 cn.stylefeng.roses.kernel.security.starter.cache.SecurityRedisCacheAutoConfiguration
+
+cn.stylefeng.roses.kernel.timer.starter.TimerAutoConfiguration
