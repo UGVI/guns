@@ -153,6 +153,11 @@
             </dependency>
             <dependency>
                 <groupId>com.aliyun</groupId>
+                <artifactId>aliyun-java-sdk-dm</artifactId>
+                <version>${aliyun.java.sdk.dm}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.aliyun</groupId>
                 <artifactId>aliyun-java-sdk-ecs</artifactId>
                 <version>${aliyun.sms.sdk.ecs}</version>
             </dependency>

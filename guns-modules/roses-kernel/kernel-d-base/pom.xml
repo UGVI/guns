@@ -53,6 +53,12 @@
             <artifactId>flyway-core</artifactId>
         </dependency>
 
+        <!--java邮件发送-->
+        <dependency>
+            <groupId>javax.mail</groupId>
+            <artifactId>mail</artifactId>
+        </dependency>
+
     </dependencies>
 
 </project>
