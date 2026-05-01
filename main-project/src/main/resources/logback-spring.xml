@@ -27,6 +27,10 @@
         <logger name="cn.stylefeng" level="info" additivity="false">
             <appender-ref ref="STDOUT"/>
         </logger>
+
+        <!-- 屏蔽 Flyway 警告 -->
+        <logger name="org.flywaydb" level="ERROR" additivity="false"/>
+
     </springProfile>
 
     <!-- ********************************************************************************************** -->
@@ -113,8 +117,9 @@
             <appender-ref ref="FILE_ALL"/>
         </root>
 
+        <!-- 屏蔽 Flyway 警告 -->
+        <logger name="org.flywaydb" level="ERROR" additivity="false"/>
+
     </springProfile>
 
 </configuration>
-
-
