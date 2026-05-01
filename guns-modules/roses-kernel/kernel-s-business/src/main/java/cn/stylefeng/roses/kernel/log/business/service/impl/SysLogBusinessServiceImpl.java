@@ -20,6 +20,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,6 +71,7 @@ public class SysLogBusinessServiceImpl extends ServiceImpl<SysLogBusinessMapper,
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void saveBatchLogs(SysLogBusiness context, List<String> batchContentList) {
 
         if (ObjectUtil.isEmpty(batchContentList)) {
