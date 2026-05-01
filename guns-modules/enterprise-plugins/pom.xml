@@ -49,6 +49,9 @@
         <!--单点登录模块-->
         <module>kernel-d-sso</module>
 
+        <!--临时秘钥模块-->
+        <module>kernel-d-temp-secret</module>
+
     </modules>
 
     <dependencies>
