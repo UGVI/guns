@@ -1,3 +1,0 @@
-cn.stylefeng.roses.kernel.config.modular.listener.ConfigInitListener
-cn.stylefeng.roses.kernel.dsctn.listener.DataSourceInitListener
-cn.stylefeng.roses.kernel.db.flyway.FlywayInitListener
