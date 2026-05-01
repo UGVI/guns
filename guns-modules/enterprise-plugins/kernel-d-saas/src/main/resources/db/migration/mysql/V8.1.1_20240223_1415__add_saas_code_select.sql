@@ -1,0 +1,3 @@
+INSERT INTO `sys_config`(`config_id`, `config_name`, `config_code`, `config_value`, `sys_flag`, `remark`, `status_flag`, `group_code`, `del_flag`, `create_time`, `create_user`, `update_time`, `update_user`) VALUES (1760911830422331394, '租户编码下拉或手输', 'SAAS_TENANT_CODE_SELECT_FLAG', 'true', 'Y', '租户登录界面编码是下拉还是手动输入，true-下拉，false-手动输入', 1, 'TENANT_CONFIG', 'N', '2024-02-23 14:17:51', 1339550467939639299, NULL, NULL);
+
+UPDATE `ent_tenant` SET `tenant_logo` = '1479753047148322818' WHERE `tenant_id` = 1;
