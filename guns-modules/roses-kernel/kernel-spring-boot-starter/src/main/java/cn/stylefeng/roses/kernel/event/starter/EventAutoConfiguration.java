@@ -44,7 +44,7 @@ public class EventAutoConfiguration {
      * @since 2023/7/14 16:00
      */
     @Bean
-    public EventAnnotationScanner eventAnnotationScanner() {
+    public static EventAnnotationScanner eventAnnotationScanner() {
         return new EventAnnotationScanner();
     }
 
