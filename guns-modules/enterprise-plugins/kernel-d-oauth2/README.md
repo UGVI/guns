@@ -1,0 +1,1 @@
+# 外部oauth2接入，例如qq，gitee，微信等oauth2

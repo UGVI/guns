@@ -20,6 +20,7 @@
 
     <properties>
         <aspose.version>23.3</aspose.version>
+        <just.auth.version>1.16.5</just.auth.version>
     </properties>
 
     <modules>
@@ -28,6 +29,9 @@
 
         <!--pdf操作，word操作等-->
         <module>kernel-d-conversion</module>
+
+        <!--OAuth2接入外部登录-->
+        <module>kernel-d-oauth2</module>
 
     </modules>
 
