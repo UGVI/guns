@@ -59,6 +59,9 @@
         <!--移动端业务接口-->
         <module>kernel-s-mobile</module>
 
+        <!--用户业务的拓展-->
+        <module>kernel-s-user-expand</module>
+
     </modules>
 
     <dependencies>
