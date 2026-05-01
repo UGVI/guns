@@ -52,6 +52,9 @@
         <!--临时秘钥模块-->
         <module>kernel-d-temp-secret</module>
 
+        <!--WebSocket模块-->
+        <module>kernel-d-websocket</module>
+
     </modules>
 
     <dependencies>
