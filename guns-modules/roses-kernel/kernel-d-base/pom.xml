@@ -57,6 +57,13 @@
             <artifactId>bcprov-jdk15to18</artifactId>
         </dependency>
 
+        <!--jwt引入的组件-->
+        <dependency>
+            <groupId>javax.xml.bind</groupId>
+            <artifactId>jaxb-api</artifactId>
+            <version>${jaxb-api.version}</version>
+        </dependency>
+
         <!-- Redis可选依赖，项目不一定用Redis -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
