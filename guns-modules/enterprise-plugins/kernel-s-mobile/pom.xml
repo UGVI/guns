@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.javaguns.ent</groupId>
+        <artifactId>enterprise-plugins</artifactId>
+        <version>8.4.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>kernel-s-mobile</artifactId>
+
+    <packaging>jar</packaging>
+
+    <dependencies>
+
+        <!--短信发送的接口-->
+        <dependency>
+            <groupId>com.javaguns.roses</groupId>
+            <artifactId>sms-business</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
+        <!--二维码生成-->
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>core</artifactId>
+            <version>${zxing.version}</version>
+        </dependency>
+
+    </dependencies>
+
+</project>

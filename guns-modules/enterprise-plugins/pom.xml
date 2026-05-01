@@ -22,6 +22,7 @@
         <aspose.version>23.3</aspose.version>
         <just.auth.version>1.16.5</just.auth.version>
         <sharding.version>4.1.1</sharding.version>
+        <zxing.version>3.5.3</zxing.version>
     </properties>
 
     <modules>
@@ -54,6 +55,9 @@
 
         <!--WebSocket模块-->
         <module>kernel-d-websocket</module>
+
+        <!--移动端业务接口-->
+        <module>kernel-s-mobile</module>
 
     </modules>
 
