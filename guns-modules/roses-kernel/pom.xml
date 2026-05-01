@@ -28,6 +28,9 @@
         <!--核心包的自动装配-->
         <module>kernel-spring-boot-starter</module>
 
+        <!--SQL增量脚本，单独模块-->
+        <module>system-sql-resources</module>
+
     </modules>
 
     <dependencies>

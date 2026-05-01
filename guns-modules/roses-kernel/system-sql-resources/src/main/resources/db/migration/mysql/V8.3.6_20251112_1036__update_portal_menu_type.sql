@@ -1,0 +1,1 @@
+UPDATE `sys_menu` SET `menu_type` = 10 WHERE `menu_id` = 1671406619464953857;
