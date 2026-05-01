@@ -33,6 +33,9 @@
         <!--OAuth2接入外部登录-->
         <module>kernel-d-oauth2</module>
 
+        <!--Pay支付相关模块-->
+        <module>kernel-d-pay</module>
+
     </modules>
 
     <dependencies>
