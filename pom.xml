@@ -23,7 +23,7 @@
         <module>guns-modules</module>
 
         <!--Guns项目主项目，在这里写业务-->
-<!--        <module>main-project</module>-->
+        <module>main-project</module>
     </modules>
 
     <properties>
@@ -254,12 +254,14 @@
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
+                <filtering>true</filtering>
             </resource>
             <resource>
                 <directory>src/main/java</directory>
                 <includes>
                     <include>**/*.xml</include>
                 </includes>
+                <filtering>false</filtering>
             </resource>
         </resources>
     </build>

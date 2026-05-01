@@ -13,12 +13,19 @@
 
     <artifactId>main-project</artifactId>
 
-    <name>guns-main-project</name>
+    <name>main-project</name>
     <description>Guns主项目</description>
 
     <packaging>jar</packaging>
 
     <dependencies>
+
+        <!-- Guns基础核心包 -->
+        <dependency>
+            <groupId>com.javaguns.roses</groupId>
+            <artifactId>kernel-spring-boot-starter</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
 
         <!--数据库驱动,可根据自己需要自行删减-->
         <dependency>
