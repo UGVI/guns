@@ -23,6 +23,7 @@
         <just.auth.version>1.16.5</just.auth.version>
         <sharding.version>4.1.1</sharding.version>
         <zxing.version>3.5.3</zxing.version>
+        <spring.boot.admin>3.5.8</spring.boot.admin>
     </properties>
 
     <modules>
@@ -31,6 +32,9 @@
 
         <!--pdf操作，word操作等-->
         <module>kernel-d-conversion</module>
+
+        <!--微服务模块-->
+        <module>kernel-d-micro</module>
 
         <!--OAuth2接入外部登录-->
         <module>kernel-d-oauth2</module>
