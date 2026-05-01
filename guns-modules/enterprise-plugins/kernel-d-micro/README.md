@@ -6,31 +6,24 @@
 
 ## 1.1 改造pom.xml文件，将内存缓存改为Redis缓存
 
-找到原有的系统配置和缓存模块，如下：
-
-![](.README_images/c7cdbbdc.png)
-
-将他们改为新的Redis配置：
+改为新的Redis配置，在主项目引入如下：
 
 ```xml
-<!--缓存，默认增加内存缓存-->
+<!-- Redis缓存启用 -->
 <dependency>
-    <groupId>com.javaguns.roses</groupId>
-    <artifactId>cache-spring-boot-starter-redis</artifactId>
-    <version>${roses.kernel.version}</version>
+<groupId>org.springframework.boot</groupId>
+<artifactId>spring-boot-starter-data-redis</artifactId>
 </dependency>
 ```
 
 ## 1.2 引入微服务核心包
 
-引入之前请确保微服务核心包已经上传到公司的仓库，或者使用`mvn install`命令安装到本地仓库。
-
 ```xml
-<!-- 微服务模块 -->
+<!-- 引入微服务核心包 -->
 <dependency>
     <groupId>com.javaguns.ent</groupId>
-    <artifactId>micro-spring-boot-starter</artifactId>
-    <version>${roses.kernel.version}</version>
+    <artifactId>micro-sdk-core</artifactId>
+    <version>${guns.version}</version>
 </dependency>
 ```
 
@@ -112,17 +105,11 @@ spring:
 
 SpringMvcConfiguration中配置addInterceptors方法，删除两个拦截器的配置
 
-剔除后的配置如下：
-
-![](.README_images/764694f5.png)
-
-`TokenAndPermissionInterceptor`类上去除@Component注解，别把这个类放在Spring容器中了
-
 ## 1.6 前端配置修改
 
 vite.config.js文件中，修改rewrite如下，让原有的/api请求，转发到/guns请求，因为经过了网关。
 
-![](.README_images/faff8b8d.png)
+![](_images/faff8b8d.png)
 
 ## 1.7 更改前端访问后端的端口
 
