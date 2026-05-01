@@ -18,6 +18,7 @@
 
     <modules>
         <module>micro-sdk-core</module>
+        <module>project-gateway</module>
         <module>project-monitor-server</module>
     </modules>
 
