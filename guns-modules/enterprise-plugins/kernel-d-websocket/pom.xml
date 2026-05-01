@@ -32,6 +32,13 @@
             <artifactId>spring-boot-starter-websocket</artifactId>
         </dependency>
 
+        <!-- 基础业务包 -->
+        <dependency>
+            <groupId>com.javaguns.roses</groupId>
+            <artifactId>kernel-s-business</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
     </dependencies>
 
 </project>

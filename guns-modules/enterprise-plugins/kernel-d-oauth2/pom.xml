@@ -22,12 +22,13 @@
             <groupId>me.zhyd.oauth</groupId>
             <artifactId>JustAuth</artifactId>
             <version>${just.auth.version}</version>
-            <exclusions>
-                <exclusion>
-                    <artifactId>fastjson</artifactId>
-                    <groupId>com.alibaba</groupId>
-                </exclusion>
-            </exclusions>
+        </dependency>
+
+        <!-- 基础业务包 -->
+        <dependency>
+            <groupId>com.javaguns.roses</groupId>
+            <artifactId>kernel-s-business</artifactId>
+            <version>${guns.version}</version>
         </dependency>
 
     </dependencies>
