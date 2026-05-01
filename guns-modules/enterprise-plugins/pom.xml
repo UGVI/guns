@@ -21,6 +21,7 @@
     <properties>
         <aspose.version>23.3</aspose.version>
         <just.auth.version>1.16.5</just.auth.version>
+        <sharding.version>4.1.1</sharding.version>
     </properties>
 
     <modules>
@@ -41,6 +42,9 @@
 
         <!--三员管理模块-->
         <module>kernel-d-sanyuan</module>
+
+        <!--Sharding-jdbc分库分表-->
+        <module>kernel-d-sharding-jdbc</module>
 
     </modules>
 
