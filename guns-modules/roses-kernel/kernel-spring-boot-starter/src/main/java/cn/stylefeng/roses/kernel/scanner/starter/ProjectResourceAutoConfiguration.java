@@ -31,11 +31,13 @@ import cn.stylefeng.roses.kernel.scanner.api.ResourceCollectorApi;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.devops.DevOpsReportProperties;
 import cn.stylefeng.roses.kernel.scanner.api.pojo.scanner.ScannerProperties;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Role;
 
 /**
  * 资源的自动配置
@@ -50,12 +52,6 @@ public class ProjectResourceAutoConfiguration {
 
     public static final String DEVOPS_REPORT_PREFIX = "devops";
 
-    @Value("${spring.application.name:}")
-    private String springApplicationName;
-
-    @Value("${server.servlet.context-path:}")
-    private String contextPath;
-
     /**
      * 资源扫描器的配置
      *
@@ -63,8 +59,9 @@ public class ProjectResourceAutoConfiguration {
      * @since 2020/12/3 17:54
      */
     @Bean
+    @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
     @ConfigurationProperties(prefix = SCANNER_PREFIX)
-    public ScannerProperties scannerProperties() {
+    public static ScannerProperties scannerProperties() {
         return new ScannerProperties();
     }
 
@@ -75,8 +72,9 @@ public class ProjectResourceAutoConfiguration {
      * @since 2020/12/3 17:54
      */
     @Bean
+    @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
     @ConfigurationProperties(prefix = DEVOPS_REPORT_PREFIX)
-    public DevOpsReportProperties devOpsReportProperties() {
+    public static DevOpsReportProperties devOpsReportProperties() {
         return new DevOpsReportProperties();
     }
 
@@ -89,7 +87,10 @@ public class ProjectResourceAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean(ApiResourceScanner.class)
     @ConditionalOnProperty(prefix = ProjectResourceAutoConfiguration.SCANNER_PREFIX, name = "open", havingValue = "true")
-    public ApiResourceScanner apiResourceScanner(ResourceCollectorApi resourceCollectorApi, ScannerProperties scannerProperties) {
+    public static ApiResourceScanner apiResourceScanner(ResourceCollectorApi resourceCollectorApi,
+                                                        ScannerProperties scannerProperties,
+                                                        @Value("${spring.application.name:}") String springApplicationName,
+                                                        @Value("${server.servlet.context-path:}") String contextPath) {
         if (StrUtil.isBlank(scannerProperties.getAppCode())) {
             scannerProperties.setAppCode(springApplicationName);
         }
@@ -108,7 +109,8 @@ public class ProjectResourceAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean(ResourceCollectorApi.class)
     @ConditionalOnProperty(prefix = ProjectResourceAutoConfiguration.SCANNER_PREFIX, name = "open", havingValue = "true")
-    public ResourceCollectorApi resourceCollectorApi() {
+    @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
+    public static ResourceCollectorApi resourceCollectorApi() {
         return new DefaultResourceCollector();
     }
 
