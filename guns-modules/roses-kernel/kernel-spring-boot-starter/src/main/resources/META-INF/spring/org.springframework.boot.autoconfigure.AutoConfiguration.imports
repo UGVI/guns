@@ -37,3 +37,6 @@ cn.stylefeng.roses.kernel.wrapper.starter.ProjectWrapperAutoConfiguration
 cn.stylefeng.roses.kernel.wrapper.starter.ProjectDateConvertAutoConfiguration
 
 cn.stylefeng.roses.kernel.demo.starter.SystemDemoAutoConfiguration
+
+cn.stylefeng.roses.kernel.dict.starter.DictMemoryCacheAutoConfiguration
+cn.stylefeng.roses.kernel.dict.starter.DictRedisCacheAutoConfiguration
