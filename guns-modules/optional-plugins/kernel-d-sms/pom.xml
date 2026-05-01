@@ -19,6 +19,7 @@
     <description>短信发送模块</description>
 
     <modules>
+        <module>sms-business</module>
         <module>sms-sdk-aliyun</module>
         <module>sms-sdk-tencent</module>
     </modules>
