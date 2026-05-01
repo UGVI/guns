@@ -7,7 +7,7 @@
     <parent>
         <groupId>com.javaguns.roses</groupId>
         <artifactId>optional-plugins</artifactId>
-        <version>8.3.7</version>
+        <version>8.4.0</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 

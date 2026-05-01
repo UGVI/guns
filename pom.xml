@@ -5,7 +5,7 @@
 
     <groupId>com.javaguns</groupId>
     <artifactId>guns-project</artifactId>
-    <version>8.3.7</version>
+    <version>8.4.0</version>
 
     <packaging>pom</packaging>
 
@@ -31,7 +31,7 @@
         <java.version>17</java.version>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <guns.version>8.3.7</guns.version>
+        <guns.version>8.4.0</guns.version>
         <flyway.version>7.1.1</flyway.version>
         <hutool.version>5.8.44</hutool.version>
         <fastjson.version>2.0.61</fastjson.version>
