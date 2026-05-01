@@ -56,7 +56,7 @@
         <activation.version>1.1.1</activation.version>
         <easy.excel.version>3.2.1</easy.excel.version>
         <pinyin4j.version>2.5.0</pinyin4j.version>
-        <bcprov.version>1.78.1</bcprov.version>
+        <bcprov.version>1.84</bcprov.version>
         <jaxb-api.version>2.3.1</jaxb-api.version>
     </properties>
 
