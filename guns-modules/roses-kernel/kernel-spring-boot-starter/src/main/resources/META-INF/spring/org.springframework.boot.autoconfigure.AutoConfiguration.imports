@@ -56,3 +56,7 @@ cn.stylefeng.roses.kernel.sys.starter.cache.menu.MenuCacheAutoConfiguration
 cn.stylefeng.roses.kernel.sys.starter.cache.menu.MenuRedisCacheAutoConfiguration
 cn.stylefeng.roses.kernel.sys.starter.cache.position.PositionMemoryCacheAutoConfiguration
 cn.stylefeng.roses.kernel.sys.starter.cache.position.PositionRedisCacheAutoConfiguration
+
+cn.stylefeng.roses.kernel.file.starter.ProjectFileAutoConfiguration
+cn.stylefeng.roses.kernel.file.starter.cache.FileRedisCacheAutoConfiguration
+cn.stylefeng.roses.kernel.file.starter.cache.FileMemoryCacheAutoConfiguration
