@@ -3,7 +3,7 @@ package cn.stylefeng.roses.kernel.oauth2.modular.controller;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
 import cn.stylefeng.roses.kernel.oauth2.api.pojo.OAuth2Config;
 import cn.stylefeng.roses.kernel.oauth2.modular.factory.OAuthRequestFactory;
-import cn.stylefeng.roses.kernel.oauth2.modular.service.LoginService;
+import cn.stylefeng.roses.kernel.oauth2.modular.service.Oauth2LoginService;
 import cn.stylefeng.roses.kernel.oauth2.modular.service.Oauth2UserInfoService;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.ApiResource;
 import cn.stylefeng.roses.kernel.scanner.api.annotation.GetResource;
@@ -32,7 +32,7 @@ import java.io.IOException;
 public class OAuthController {
 
     @Resource
-    private LoginService loginService;
+    private Oauth2LoginService oauth2LoginService;
 
     @Resource
     private Oauth2UserInfoService oauth2Api;
@@ -70,7 +70,7 @@ public class OAuthController {
         log.info("第三方登录回调成功：" + oauthUser);
 
         // 进行第三方用户登录过程，获取本系统能识别的token
-        String token = loginService.oauthLogin(oauthUser);
+        String token = oauth2LoginService.oauthLogin(oauthUser);
 
         //跳转到token登录接口
         response.sendRedirect(oAuth2Config.getFrontAppHost() + "/sso?from=oauth2&token=" + token);

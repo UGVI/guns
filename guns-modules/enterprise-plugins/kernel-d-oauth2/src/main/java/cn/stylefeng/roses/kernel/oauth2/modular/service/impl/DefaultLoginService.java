@@ -8,7 +8,7 @@ import cn.stylefeng.roses.kernel.oauth2.api.exception.enums.Oauth2ExceptionEnum;
 import cn.stylefeng.roses.kernel.oauth2.modular.entity.OauthUserInfo;
 import cn.stylefeng.roses.kernel.oauth2.modular.factory.OAuthUserInfoFactory;
 import cn.stylefeng.roses.kernel.oauth2.modular.factory.OauthSysUserCreateFactory;
-import cn.stylefeng.roses.kernel.oauth2.modular.service.LoginService;
+import cn.stylefeng.roses.kernel.oauth2.modular.service.Oauth2LoginService;
 import cn.stylefeng.roses.kernel.oauth2.modular.service.Oauth2UserInfoService;
 import cn.stylefeng.roses.kernel.sys.api.pojo.user.SimpleUserDTO;
 import cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUser;
@@ -31,7 +31,7 @@ import java.util.List;
  * @date 2022/7/1 17:45
  */
 @Service
-public class DefaultLoginService implements LoginService {
+public class DefaultLoginService implements Oauth2LoginService {
 
     @Resource
     private Oauth2UserInfoService oauth2UserInfoApi;

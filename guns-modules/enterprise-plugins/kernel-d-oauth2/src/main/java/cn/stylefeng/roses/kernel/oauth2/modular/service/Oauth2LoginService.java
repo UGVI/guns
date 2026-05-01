@@ -8,7 +8,7 @@ import me.zhyd.oauth.model.AuthUser;
  * @author fengshuonan
  * @date 2022/7/1 15:45
  */
-public interface LoginService {
+public interface Oauth2LoginService {
 
     /**
      * 第三方登录
