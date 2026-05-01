@@ -2,39 +2,39 @@
 
 ### 1.打开navicat，找到mysql的库，右键选择逆向数据库到模型
 
-![](./.2_oracle_step_images/03341f18.png)
+![](./_images/03341f18.png)
 
 ### 2.选择 文件->模型转化为
 
-![](.2_oracle_step_images/dbf8bf1e.png)
+![](_images/dbf8bf1e.png)
 
 ### 3.选择oracle 12c
 
-![](.2_oracle_step_images/4c98b13c.png)
+![](_images/4c98b13c.png)
 
 ### 4.选择导出sql
 
-![](.2_oracle_step_images/ce8a6701.png)
+![](_images/ce8a6701.png)
 
 ### 5.选择导出路径，确认导出
 
-![](.2_oracle_step_images/59ab17db.png)
+![](_images/59ab17db.png)
 
 ### 6.导出脚本成功
 
-![](.2_oracle_step_images/26888698.png)
+![](_images/26888698.png)
 
 ### 6.将脚本中的双引号全部去掉，否则会有大小写问题
 
-![](.2_oracle_step_images/5dd73901.png)
+![](_images/5dd73901.png)
 
 ### 7.关于数据的迁移
 
 数据的迁移，可以通过navicat在线录入功能。
 
-![](.2_oracle_step_images/75ac5051.png)
+![](_images/75ac5051.png)
 
-![](.2_oracle_step_images/0926ff74.png)
+![](_images/0926ff74.png)
 
 ### 8. 脚本上的COPY_字样去掉
 

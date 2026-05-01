@@ -17,7 +17,7 @@ docker pull marcocimatti/oracle12.2.0.1-se2
 docker run -p 1521:1521 --name oracle12.2se2 -e ORACLE_PWD=guns123456 -d marcocimatti/oracle12.2.0.1-se2
 ```
 
-![](./.1_oracle_images/fa9466ae.png)
+![](./_images/fa9466ae.png)
 
 ### 3.启动过程比较慢，logs查看进度
 
@@ -25,7 +25,7 @@ docker run -p 1521:1521 --name oracle12.2se2 -e ORACLE_PWD=guns123456 -d marcoci
 docker logs -f oracle12.2se2
 ```
 
-![](./.1_oracle_images/2528fa4d.png)
+![](./_images/2528fa4d.png)
 
 ### 4.查看容器是否启动成功
 
@@ -35,14 +35,14 @@ docker logs -f oracle12.2se2
 docker ps -a
 ```
 
-![](./.1_oracle_images/d839947e.png)
+![](./_images/d839947e.png)
 
 ### 5.navicat测试外网连接
 
 navicat15下载地址： 链接：[https://pan.baidu.com/s/19XYTg9bVrwRAbDQ5U82Ecw](https://pan.baidu.com/s/19XYTg9bVrwRAbDQ5U82Ecw)
 提取码：xjf4
 
-![](./.1_oracle_images/2744c4e7.png)
+![](./_images/2744c4e7.png)
 
 ### 6.右键数据库连接，打开命令行界面
 
@@ -55,7 +55,7 @@ navicat15下载地址： 链接：[https://pan.baidu.com/s/19XYTg9bVrwRAbDQ5U82E
 create tablespace guns datafile '/opt/oracle/guns.dbf' size 500M AUTOEXTEND ON NEXT 50M MAXSIZE 20480M EXTENT MANAGEMENT LOCAL;
 ```
 
-![](./.1_oracle_images/ddafc0d5.png)
+![](./_images/ddafc0d5.png)
 
 ### 8.创建用户guns，并赋予默认表空间guns
 
@@ -63,7 +63,7 @@ create tablespace guns datafile '/opt/oracle/guns.dbf' size 500M AUTOEXTEND ON N
 CREATE USER guns IDENTIFIED BY guns123456 DEFAULT TABLESPACE guns;
 ```
 
-![](./.1_oracle_images/61abb3e4.png)
+![](./_images/61abb3e4.png)
 
 ### 9.授权guns用户权限
 
@@ -71,11 +71,11 @@ CREATE USER guns IDENTIFIED BY guns123456 DEFAULT TABLESPACE guns;
 GRANT DBA,CONNECT,RESOURCE TO guns;
 ```
 
-![](./.1_oracle_images/4ea42809.png)
+![](./_images/4ea42809.png)
 
 ### 10.测试新用户连通
 
-![](./.1_oracle_images/5b6dce64.png)
+![](./_images/5b6dce64.png)
 
 ## Guns程序适配
 
@@ -121,10 +121,10 @@ spring:
 
 启动GunsApplication，flyway会自动初始化脚本。
 
-![](./.1_oracle_images/adb0d3b9.png)
+![](./_images/adb0d3b9.png)
 
 ### 4. 图标问题
 
 如果进去背景和图标看不到，则自行上传一个图标等图片在主题管理中。
 
-![](.1_oracle_images/63b57396.png)
+![](_images/63b57396.png)
