@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.javaguns</groupId>
+        <artifactId>guns-modules</artifactId>
+        <version>8.4.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <groupId>com.javaguns.ent</groupId>
+    <artifactId>enterprise-plugins</artifactId>
+
+    <packaging>pom</packaging>
+
+    <name>enterprise-plugins</name>
+    <description>企业版插件模块，现已全部开源</description>
+
+    <modules>
+        <!--API认证模块，第三方系统，对接我方Guns进行接入API鉴权-->
+        <module>kernel-d-api-auth</module>
+
+    </modules>
+
+    <dependencies>
+
+        <!-- 基础SDK模块 -->
+        <dependency>
+            <groupId>com.javaguns.roses</groupId>
+            <artifactId>kernel-d-base</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
+    </dependencies>
+
+</project>
