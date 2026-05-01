@@ -18,18 +18,25 @@
     <name>enterprise-plugins</name>
     <description>企业版插件模块，现已全部开源</description>
 
+    <properties>
+        <aspose.version>23.3</aspose.version>
+    </properties>
+
     <modules>
         <!--API认证模块，第三方系统，对接我方Guns进行接入API鉴权-->
         <module>kernel-d-api-auth</module>
+
+        <!--pdf操作，word操作等-->
+        <module>kernel-d-conversion</module>
 
     </modules>
 
     <dependencies>
 
-        <!-- 基础SDK模块 -->
+        <!-- 基础业务包 -->
         <dependency>
             <groupId>com.javaguns.roses</groupId>
-            <artifactId>kernel-d-base</artifactId>
+            <artifactId>kernel-s-business</artifactId>
             <version>${guns.version}</version>
         </dependency>
 

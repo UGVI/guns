@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.javaguns.ent</groupId>
+        <artifactId>enterprise-plugins</artifactId>
+        <version>8.4.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>kernel-d-conversion</artifactId>
+
+    <packaging>jar</packaging>
+
+    <dependencies>
+
+        <!-- aspose文件操作的功能 -->
+        <dependency>
+            <groupId>my.aspose</groupId>
+            <artifactId>aspose-pdf</artifactId>
+            <version>${aspose.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>my.aspose</groupId>
+            <artifactId>aspose-cells</artifactId>
+            <version>${aspose.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>my.aspose</groupId>
+            <artifactId>aspose-slides</artifactId>
+            <version>${aspose.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>my.aspose</groupId>
+            <artifactId>aspose-words</artifactId>
+            <version>${aspose.version}</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+            </resource>
+            <resource>
+                <directory>src/main/java</directory>
+                <includes>
+                    <include>**/*.xml</include>
+                </includes>
+            </resource>
+        </resources>
+    </build>
+
+</project>
