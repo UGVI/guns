@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.javaguns</groupId>
         <artifactId>guns-modules</artifactId>
-        <version>8.3.6</version>
+        <version>8.3.7</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 

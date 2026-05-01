@@ -7,7 +7,7 @@
     <parent>
         <groupId>com.javaguns.roses</groupId>
         <artifactId>roses-kernel</artifactId>
-        <version>8.3.6</version>
+        <version>8.3.7</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -20,13 +20,6 @@
     </description>
 
     <dependencies>
-
-        <!-- 开发规则 -->
-        <dependency>
-            <groupId>com.javaguns.roses</groupId>
-            <artifactId>kernel-a-rule</artifactId>
-            <version>${guns.version}</version>
-        </dependency>
 
         <!-- 参数校验 -->
         <dependency>
