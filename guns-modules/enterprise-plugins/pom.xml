@@ -39,6 +39,9 @@
         <!--SaaS多租住模块-->
         <module>kernel-d-saas</module>
 
+        <!--三员管理模块-->
+        <module>kernel-d-sanyuan</module>
+
     </modules>
 
     <dependencies>
