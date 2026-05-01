@@ -46,6 +46,9 @@
         <!--Sharding-jdbc分库分表-->
         <module>kernel-d-sharding-jdbc</module>
 
+        <!--单点登录模块-->
+        <module>kernel-d-sso</module>
+
     </modules>
 
     <dependencies>

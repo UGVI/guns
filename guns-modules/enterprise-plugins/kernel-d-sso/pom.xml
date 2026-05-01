@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.javaguns.ent</groupId>
+        <artifactId>enterprise-plugins</artifactId>
+        <version>8.4.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>kernel-d-sso</artifactId>
+
+    <packaging>jar</packaging>
+
+    <name>kernel-d-sso</name>
+    <description>单点登录服务模块</description>
+
+    <dependencies>
+
+        <!-- Redis可选依赖，项目不一定用Redis -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!--API接口认证-->
+        <dependency>
+            <groupId>com.javaguns.ent</groupId>
+            <artifactId>kernel-d-api-auth</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
+    </dependencies>
+
+</project>
