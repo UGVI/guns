@@ -62,6 +62,7 @@ public @interface GetResource {
     /**
      * 资源名称(必填项)
      */
+    @AliasFor(annotation = RequestMapping.class)
     String name() default "";
 
     /**
