@@ -11,7 +11,7 @@
     </parent>
 
     <groupId>com.javaguns.roses</groupId>
-    <artifactId>optional-plugins</artifactId>
+    <artifactId>roses-kernel-optional</artifactId>
 
     <packaging>pom</packaging>
 

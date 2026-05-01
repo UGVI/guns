@@ -6,31 +6,32 @@
 
     <parent>
         <groupId>com.javaguns.roses</groupId>
-        <artifactId>optional-plugins</artifactId>
+        <artifactId>roses-kernel-optional</artifactId>
         <version>8.4.0</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>kernel-d-ai-reactor</artifactId>
+    <artifactId>kernel-d-file</artifactId>
 
-    <packaging>jar</packaging>
+    <packaging>pom</packaging>
 
-    <name>kernel-d-ai-reactor</name>
-    <description>适用在AI业务场景，Reactor规范的模块</description>
+    <name>kernel-d-file</name>
+    <description>文件管理模块</description>
+
+    <modules>
+        <module>file-sdk-aliyun</module>
+        <module>file-sdk-tencent</module>
+        <module>file-sdk-minio</module>
+        <module>file-sdk-qingyun</module>
+    </modules>
 
     <dependencies>
 
-        <!-- 基本开发sdk -->
+        <!--基础依赖-->
         <dependency>
             <groupId>com.javaguns.roses</groupId>
             <artifactId>kernel-d-base</artifactId>
             <version>${guns.version}</version>
-        </dependency>
-
-        <!-- Flux交互需要的包 -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-webflux</artifactId>
         </dependency>
 
     </dependencies>

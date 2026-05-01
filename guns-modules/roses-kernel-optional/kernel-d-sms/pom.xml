@@ -6,23 +6,22 @@
 
     <parent>
         <groupId>com.javaguns.roses</groupId>
-        <artifactId>optional-plugins</artifactId>
+        <artifactId>roses-kernel-optional</artifactId>
         <version>8.4.0</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>kernel-d-file</artifactId>
+    <artifactId>kernel-d-sms</artifactId>
 
     <packaging>pom</packaging>
 
-    <name>kernel-d-file</name>
-    <description>文件管理模块</description>
+    <name>kernel-d-sms</name>
+    <description>短信发送模块</description>
 
     <modules>
-        <module>file-sdk-aliyun</module>
-        <module>file-sdk-tencent</module>
-        <module>file-sdk-minio</module>
-        <module>file-sdk-qingyun</module>
+        <module>sms-business</module>
+        <module>sms-sdk-aliyun</module>
+        <module>sms-sdk-tencent</module>
     </modules>
 
     <dependencies>
