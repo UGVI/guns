@@ -99,7 +99,7 @@ public class SysAppServiceImpl extends ServiceImpl<SysAppMapper, SysApp> impleme
 
         // 只查询有用的列
         wrapper.select(SysApp::getAppId, SysApp::getAppName, SysApp::getAppCode, SysApp::getAppIcon, SysApp::getStatusFlag,
-                SysApp::getAppSort, BaseEntity::getCreateTime);
+                SysApp::getAppSort, BaseEntity::getCreateTime, SysApp::getIconType, SysApp::getIconBackground, SysApp::getIconCode, SysApp::getIconFileId);
 
         Page<SysApp> sysAppPage = this.page(PageFactory.defaultPage(), wrapper);
         return PageResultFactory.createPageResult(sysAppPage);
@@ -125,7 +125,7 @@ public class SysAppServiceImpl extends ServiceImpl<SysAppMapper, SysApp> impleme
         wrapper.eq(SysApp::getStatusFlag, StatusEnum.ENABLE.getCode());
 
         // 查询有效字段
-        wrapper.select(SysApp::getAppId, SysApp::getAppName, SysApp::getAppIcon, SysApp::getRemark);
+        wrapper.select(SysApp::getAppId, SysApp::getAppName, SysApp::getAppIcon, SysApp::getRemark, SysApp::getIconType, SysApp::getIconBackground, SysApp::getIconCode, SysApp::getIconFileId);
 
         List<SysApp> appList = this.list(wrapper);
 
@@ -134,6 +134,10 @@ public class SysAppServiceImpl extends ServiceImpl<SysAppMapper, SysApp> impleme
         for (SysApp sysApp : appList) {
             AppGroupDetail appGroupDetail = new AppGroupDetail(sysApp.getAppId(), sysApp.getAppName(), sysApp.getAppIcon(),
                     sysApp.getRemark());
+            appGroupDetail.setIconType(sysApp.getIconType());
+            appGroupDetail.setIconBackground(sysApp.getIconBackground());
+            appGroupDetail.setIconCode(sysApp.getIconCode());
+            appGroupDetail.setIconFileId(sysApp.getIconFileId());
             appGroupDetails.add(appGroupDetail);
         }
 
@@ -150,7 +154,7 @@ public class SysAppServiceImpl extends ServiceImpl<SysAppMapper, SysApp> impleme
         LambdaQueryWrapper<SysApp> sysAppLambdaQueryWrapper = new LambdaQueryWrapper<>();
         sysAppLambdaQueryWrapper.eq(SysApp::getStatusFlag, StatusEnum.ENABLE.getCode());
         sysAppLambdaQueryWrapper.in(SysApp::getAppId, appIds);
-        sysAppLambdaQueryWrapper.select(SysApp::getAppId, SysApp::getAppName, SysApp::getAppIcon, SysApp::getRemark);
+        sysAppLambdaQueryWrapper.select(SysApp::getAppId, SysApp::getAppName, SysApp::getAppIcon, SysApp::getRemark, SysApp::getIconType, SysApp::getIconBackground, SysApp::getIconCode, SysApp::getIconFileId);
         sysAppLambdaQueryWrapper.orderByAsc(SysApp::getAppSort);
 
         List<SysApp> sysAppList = this.list(sysAppLambdaQueryWrapper);
@@ -164,6 +168,13 @@ public class SysAppServiceImpl extends ServiceImpl<SysAppMapper, SysApp> impleme
             indexUserAppInfo.setAppIcon(sysApp.getAppIcon());
             indexUserAppInfo.setRemark(sysApp.getRemark());
             indexUserAppInfo.setCurrentSelectFlag(false);
+
+            // 增加新的图标
+            indexUserAppInfo.setIconType(sysApp.getIconType());
+            indexUserAppInfo.setIconBackground(sysApp.getIconBackground());
+            indexUserAppInfo.setIconCode(sysApp.getIconCode());
+            indexUserAppInfo.setIconFileId(sysApp.getIconFileId());
+
             indexUserAppInfos.add(indexUserAppInfo);
         }
 
@@ -175,7 +186,7 @@ public class SysAppServiceImpl extends ServiceImpl<SysAppMapper, SysApp> impleme
         LambdaQueryWrapper<SysApp> wrapper = this.createWrapper(sysAppRequest);
 
         // 查询名称、图标和id
-        wrapper.select(SysApp::getAppId, SysApp::getAppName, SysApp::getAppIcon);
+        wrapper.select(SysApp::getAppId, SysApp::getAppName, SysApp::getAppIcon, SysApp::getIconType, SysApp::getIconBackground, SysApp::getIconCode, SysApp::getIconFileId);
 
         return this.list(wrapper);
     }

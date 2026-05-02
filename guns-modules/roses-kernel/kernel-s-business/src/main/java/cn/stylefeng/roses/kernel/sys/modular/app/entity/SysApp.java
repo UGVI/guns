@@ -54,6 +54,34 @@ public class SysApp extends BaseExpandFieldEntity {
     private Long appIcon;
 
     /**
+     * 图标类型：1-文件id，2-选择emoji，3-选择iconify
+     */
+    @TableField("icon_type")
+    @ChineseDescription("图标类型：1-文件id，2-选择emoji，3-选择iconify")
+    private Integer iconType;
+
+    /**
+     * 项目图标，通过文件上传
+     */
+    @TableField("icon_file_id")
+    @ChineseDescription("项目图标，通过文件上传")
+    private Long iconFileId;
+
+    /**
+     * 项目图标的编码
+     */
+    @TableField("icon_code")
+    @ChineseDescription("项目图标的编码")
+    private String iconCode;
+
+    /**
+     * 项目图标的背景色
+     */
+    @TableField("icon_background")
+    @ChineseDescription("项目图标的背景色")
+    private String iconBackground;
+
+    /**
      * 状态：1-启用，2-禁用
      */
     @TableField("status_flag")
