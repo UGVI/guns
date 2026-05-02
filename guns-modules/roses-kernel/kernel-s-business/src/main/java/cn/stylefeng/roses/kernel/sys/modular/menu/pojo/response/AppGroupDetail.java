@@ -1,6 +1,7 @@
 package cn.stylefeng.roses.kernel.sys.modular.menu.pojo.response;
 
 import cn.stylefeng.roses.kernel.file.api.format.FileUrlFormatProcess;
+import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
 import cn.stylefeng.roses.kernel.rule.annotation.SimpleFieldFormat;
 import lombok.Data;
 
@@ -20,11 +21,13 @@ public class AppGroupDetail {
     /**
      * 应用id
      */
+    @ChineseDescription("应用id")
     private Long appId;
 
     /**
      * 应用名称
      */
+    @ChineseDescription("应用名称")
     private String appName;
 
     /**
@@ -36,36 +39,43 @@ public class AppGroupDetail {
     /**
      * 图标类型：1-文件id，2-选择emoji，3-选择iconify
      */
+    @ChineseDescription("图标类型：1-文件id，2-选择emoji，3-选择iconify")
     private Integer iconType;
 
     /**
      * 项目图标，通过文件上传
      */
+    @ChineseDescription("项目图标，通过文件上传")
     private Long iconFileId;
 
     /**
      * 项目图标的编码
      */
+    @ChineseDescription("项目图标，通过文件上传")
     private String iconCode;
 
     /**
      * 项目图标的背景色
      */
+    @ChineseDescription("项目图标，通过文件上传")
     private String iconBackground;
 
     /**
      * 应用说明
      */
+    @ChineseDescription("应用说明")
     private String remark;
 
     /**
      * 应用下的菜单列表
      */
+    @ChineseDescription("应用下的菜单列表")
     private List<MenuItemDetail> menuList;
 
     /**
      * 展开的菜单id列表
      */
+    @ChineseDescription("展开的菜单id列表")
     private List<Long> openMenuIdList;
 
     public AppGroupDetail() {
