@@ -65,6 +65,30 @@ public class SysAppRequest extends BaseRequest {
     private Long appIcon;
 
     /**
+     * 图标类型：1-文件id，2-选择emoji，3-选择iconify
+     */
+    @ChineseDescription("图标类型：1-文件id，2-选择emoji，3-选择iconify")
+    private Integer iconType;
+
+    /**
+     * 项目图标，通过文件上传
+     */
+    @ChineseDescription("项目图标，通过文件上传")
+    private Long iconFileId;
+
+    /**
+     * 项目图标的编码
+     */
+    @ChineseDescription("项目图标的编码")
+    private String iconCode;
+
+    /**
+     * 项目图标的背景色
+     */
+    @ChineseDescription("项目图标的背景色")
+    private String iconBackground;
+
+    /**
      * 状态：1-启用，2-禁用
      */
     @NotNull(message = "状态：1-启用，2-禁用不能为空", groups = {add.class, edit.class, updateStatus.class})
