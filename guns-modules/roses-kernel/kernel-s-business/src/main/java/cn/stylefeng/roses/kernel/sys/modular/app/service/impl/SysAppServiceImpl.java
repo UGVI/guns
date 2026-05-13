@@ -229,6 +229,11 @@ public class SysAppServiceImpl extends ServiceImpl<SysAppMapper, SysApp> impleme
             queryWrapper.and(i -> i.eq(SysApp::getAppId, sysAppRequest.getAppId()));
         }
 
+        // 根据应用类型查询
+        if (ObjectUtil.isNotEmpty(sysAppRequest.getSystemFlag())) {
+            queryWrapper.and(i -> i.eq(SysApp::getSystemFlag, sysAppRequest.getSystemFlag()));
+        }
+
         // 根据排序查询
         queryWrapper.orderByAsc(SysApp::getAppSort);
 
