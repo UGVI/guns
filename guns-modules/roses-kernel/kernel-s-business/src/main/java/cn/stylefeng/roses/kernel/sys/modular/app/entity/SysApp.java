@@ -102,4 +102,11 @@ public class SysApp extends BaseExpandFieldEntity {
     @ChineseDescription("备注")
     private String remark;
 
+    /**
+     * 是否是系统应用：Y-是，N-否
+     */
+    @TableField("system_flag")
+    @ChineseDescription("是否是系统应用：Y-是，N-否")
+    private String systemFlag;
+
 }
