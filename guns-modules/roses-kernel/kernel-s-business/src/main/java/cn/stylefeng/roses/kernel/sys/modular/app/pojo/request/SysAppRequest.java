@@ -1,7 +1,6 @@
 package cn.stylefeng.roses.kernel.sys.modular.app.pojo.request;
 
 import cn.stylefeng.roses.kernel.rule.annotation.ChineseDescription;
-import cn.stylefeng.roses.kernel.rule.enums.YesOrNotEnum;
 import cn.stylefeng.roses.kernel.rule.pojo.request.BaseRequest;
 import cn.stylefeng.roses.kernel.validator.api.validators.unique.TableUniqueValue;
 import jakarta.validation.constraints.NotBlank;
@@ -113,7 +112,7 @@ public class SysAppRequest extends BaseRequest {
      * 是否是系统应用：Y-是，N-否
      */
     @ChineseDescription("是否是系统应用：Y-是，N-否")
-    private String systemFlag = YesOrNotEnum.Y.getCode();
+    private String systemFlag;
 
     /**
      * 主键id集合，用在批量删除
