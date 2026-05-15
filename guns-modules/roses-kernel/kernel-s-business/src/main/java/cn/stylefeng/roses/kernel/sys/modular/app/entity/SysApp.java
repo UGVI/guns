@@ -54,10 +54,10 @@ public class SysApp extends BaseExpandFieldEntity {
     private Long appIcon;
 
     /**
-     * 图标类型：1-文件id，2-选择emoji，3-选择iconify
+     * 图标类型：1-选择emoji，2-文件id，3-选择iconify
      */
     @TableField("icon_type")
-    @ChineseDescription("图标类型：1-文件id，2-选择emoji，3-选择iconify")
+    @ChineseDescription("图标类型：1-选择emoji，2-文件id，3-选择iconify")
     private Integer iconType;
 
     /**

@@ -59,15 +59,17 @@ public class SysAppRequest extends BaseRequest {
 
     /**
      * 应用图标，存fileId，上传的图片
+     * <p>
+     * 新版的不用这个存图标了
      */
     @ChineseDescription("应用图标，存fileId，上传的图片")
-    @NotNull(message = "应用图标不能为空", groups = {add.class, edit.class})
+    @Deprecated
     private Long appIcon;
 
     /**
-     * 图标类型：1-文件id，2-选择emoji，3-选择iconify
+     * 图标类型：1-选择emoji，2-文件id，3-选择iconify
      */
-    @ChineseDescription("图标类型：1-文件id，2-选择emoji，3-选择iconify")
+    @ChineseDescription("图标类型：1-选择emoji，2-文件id，3-选择iconify")
     private Integer iconType;
 
     /**
