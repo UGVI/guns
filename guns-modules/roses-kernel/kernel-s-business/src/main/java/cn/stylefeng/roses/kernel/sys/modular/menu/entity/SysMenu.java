@@ -152,6 +152,20 @@ public class SysMenu extends BaseExpandFieldEntity implements BasePidBuildModel 
     private Long appDesignViewId;
 
     /**
+     * 低代码渲染类型
+     */
+    @TableField("low_code_render_type")
+    @ChineseDescription("低代码渲染类型")
+    private Integer lowCodeRenderType;
+
+    /**
+     * 低代码具体业务id
+     */
+    @TableField("low_code_biz_id")
+    @ChineseDescription("低代码具体业务id")
+    private Long lowCodeBizId;
+
+    /**
      * 当前菜单的子菜单
      * <p>
      * 这个参数一般用在更新菜单树的顺序和上下级结构中
