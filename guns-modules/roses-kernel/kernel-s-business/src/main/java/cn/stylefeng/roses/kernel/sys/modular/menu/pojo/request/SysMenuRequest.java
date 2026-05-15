@@ -145,6 +145,18 @@ public class SysMenuRequest extends BaseRequest {
     private List<SysMenu> updateMenuTree;
 
     /**
+     * 低代码渲染类型
+     */
+    @ChineseDescription("低代码渲染类型")
+    private Integer lowCodeRenderType;
+
+    /**
+     * 低代码具体业务id
+     */
+    @ChineseDescription("低代码具体业务id")
+    private Long lowCodeBizId;
+
+    /**
      * 参数校验分组：更新菜单树
      */
     public @interface updateMenuTree {
