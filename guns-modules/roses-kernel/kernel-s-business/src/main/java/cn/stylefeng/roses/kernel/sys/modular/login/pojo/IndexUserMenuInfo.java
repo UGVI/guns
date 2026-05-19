@@ -96,6 +96,18 @@ public class IndexUserMenuInfo implements AbstractTreeNode<IndexUserMenuInfo> {
     private Long appDesignViewId;
 
     /**
+     * 低代码渲染类型
+     */
+    @ChineseDescription("低代码渲染类型")
+    private Integer lowCodeRenderType;
+
+    /**
+     * 低代码具体业务id
+     */
+    @ChineseDescription("低代码具体业务id")
+    private Long lowCodeBizId;
+
+    /**
      * 子级菜单
      */
     @ChineseDescription("子级菜单")

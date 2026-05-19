@@ -436,6 +436,8 @@ public class UserIndexInfoService {
         indexUserMenuInfo.setSortNumber(userMenuItem.getMenuSort());
         indexUserMenuInfo.setAppDesignBusinessId(userMenuItem.getAppDesignBusinessId());
         indexUserMenuInfo.setAppDesignViewId(userMenuItem.getAppDesignViewId());
+        indexUserMenuInfo.setLowCodeRenderType(userMenuItem.getLowCodeRenderType());
+        indexUserMenuInfo.setLowCodeBizId(userMenuItem.getLowCodeBizId());
         return indexUserMenuInfo;
     }
 }

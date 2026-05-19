@@ -223,7 +223,7 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu> impl
         sysMenuLambdaQueryWrapper.select(SysMenu::getMenuId, SysMenu::getMenuParentId, SysMenu::getMenuPids, SysMenu::getAppId,
                 SysMenu::getMenuCode, SysMenu::getMenuName, SysMenu::getMenuType, SysMenu::getAntdvIcon, SysMenu::getAntdvVisible,
                 SysMenu::getAntdvActiveUrl, SysMenu::getAntdvRouter, SysMenu::getAntdvComponent, SysMenu::getMenuSort,
-                SysMenu::getAppDesignBusinessId, SysMenu::getAppDesignViewId);
+                SysMenu::getAppDesignBusinessId, SysMenu::getAppDesignViewId, SysMenu::getLowCodeBizId, SysMenu::getLowCodeRenderType);
 
         sysMenuLambdaQueryWrapper.orderByAsc(SysMenu::getMenuSort);
 
