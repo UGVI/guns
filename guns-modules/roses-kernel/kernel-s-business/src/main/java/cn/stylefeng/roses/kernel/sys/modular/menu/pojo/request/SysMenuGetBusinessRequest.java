@@ -21,6 +21,12 @@ public class SysMenuGetBusinessRequest {
     private Integer lowCodeRenderType;
 
     /**
+     * 应用id
+     */
+    @ChineseDescription("应用id")
+    private Long appId;
+
+    /**
      * 搜索关键字
      */
     @ChineseDescription("搜索关键字")

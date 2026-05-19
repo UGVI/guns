@@ -2,6 +2,7 @@ package cn.stylefeng.roses.kernel.sys.modular.menu.service;
 
 import cn.stylefeng.roses.kernel.sys.api.pojo.menu.LowCodeBusiness;
 import cn.stylefeng.roses.kernel.sys.api.pojo.menu.LowCodeTypeInfo;
+import cn.stylefeng.roses.kernel.sys.modular.menu.pojo.request.SysMenuGetBusinessRequest;
 
 import java.util.List;
 
@@ -29,6 +30,6 @@ public interface SysMenuLowCodeService {
      * @author fengshuonan
      * @since 2026/5/19 11:26
      */
-    List<LowCodeBusiness> getLowCodeBusinessList(Integer lowCodeRenderType, String searchText);
+    List<LowCodeBusiness> getLowCodeBusinessList(SysMenuGetBusinessRequest sysMenuGetBusinessRequest);
 
 }

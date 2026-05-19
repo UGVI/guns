@@ -56,10 +56,12 @@ public interface MenuBusinessRenderCallback {
 
     /**
      * 获取制定类型下，低代码业务有哪些，可以提供关键字进行筛选搜索
+     * <p>
+     * 可以通过appId进行筛选
      *
      * @author fengshuonan
      * @since 2026/5/19 11:07
      */
-    List<LowCodeBusiness> getBusinessViewList(String searchText);
+    List<LowCodeBusiness> getBusinessViewList(Long appId, String searchText);
 
 }

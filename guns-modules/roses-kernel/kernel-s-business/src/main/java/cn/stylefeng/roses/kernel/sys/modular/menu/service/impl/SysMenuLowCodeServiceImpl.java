@@ -5,6 +5,7 @@ import cn.hutool.extra.spring.SpringUtil;
 import cn.stylefeng.roses.kernel.sys.api.callback.MenuBusinessRenderCallback;
 import cn.stylefeng.roses.kernel.sys.api.pojo.menu.LowCodeBusiness;
 import cn.stylefeng.roses.kernel.sys.api.pojo.menu.LowCodeTypeInfo;
+import cn.stylefeng.roses.kernel.sys.modular.menu.pojo.request.SysMenuGetBusinessRequest;
 import cn.stylefeng.roses.kernel.sys.modular.menu.service.SysMenuLowCodeService;
 import org.springframework.stereotype.Service;
 
@@ -43,7 +44,7 @@ public class SysMenuLowCodeServiceImpl implements SysMenuLowCodeService {
     }
 
     @Override
-    public List<LowCodeBusiness> getLowCodeBusinessList(Integer lowCodeRenderType, String searchText) {
+    public List<LowCodeBusiness> getLowCodeBusinessList(SysMenuGetBusinessRequest sysMenuGetBusinessRequest) {
 
         Map<String, MenuBusinessRenderCallback> callbackMap = SpringUtil.getBeansOfType(MenuBusinessRenderCallback.class);
         if (ObjectUtil.isEmpty(callbackMap)) {
@@ -52,12 +53,12 @@ public class SysMenuLowCodeServiceImpl implements SysMenuLowCodeService {
 
         // 查找类型一致的bean
         MenuBusinessRenderCallback menuBusinessRenderCallback = callbackMap.values().stream().filter(
-                callback -> callback.lowCodeRenderType().equals(lowCodeRenderType)).findFirst().orElse(null);
+                callback -> callback.lowCodeRenderType().equals(sysMenuGetBusinessRequest.getLowCodeRenderType())).findFirst().orElse(null);
         if (menuBusinessRenderCallback == null) {
             return new ArrayList<>();
         }
 
-        return menuBusinessRenderCallback.getBusinessViewList(searchText);
+        return menuBusinessRenderCallback.getBusinessViewList(sysMenuGetBusinessRequest.getAppId(), sysMenuGetBusinessRequest.getSearchText());
     }
 
 }
