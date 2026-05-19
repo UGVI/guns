@@ -48,7 +48,7 @@ public class SysMenuLowCodeController {
      * @author fengshuonan
      * @since 2026/5/19 11:53
      */
-    @GetResource(name = "获取制定类型下业务列表", path = "/sysMenu/lowCode/getTypeList")
+    @GetResource(name = "获取制定类型下业务列表", path = "/sysMenu/lowCode/getLowCodeBusinessList")
     public ResponseData<List<LowCodeBusiness>> getTypeList(@Validated SysMenuGetBusinessRequest sysMenuGetBusinessRequest) {
         List<LowCodeBusiness> lowCodeTypeList = sysMenuLowCodeService.getLowCodeBusinessList(sysMenuGetBusinessRequest.getLowCodeRenderType(), sysMenuGetBusinessRequest.getSearchText());
         return new SuccessResponseData<>(lowCodeTypeList);
