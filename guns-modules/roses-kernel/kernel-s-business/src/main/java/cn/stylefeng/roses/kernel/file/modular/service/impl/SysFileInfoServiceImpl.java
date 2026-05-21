@@ -554,6 +554,9 @@ public class SysFileInfoServiceImpl extends ServiceImpl<SysFileInfoMapper, SysFi
         try {
             fileInfoWithoutContent = this.getFileInfoWithoutContent(fileId);
             antdvFileInfo.setName(fileInfoWithoutContent.getFileOriginName());
+
+            // 设置文件大小
+            antdvFileInfo.setSizeInfo(fileInfoWithoutContent.getFileSizeInfo());
         } catch (Exception e) {
             // 未存在文件信息，忽略
         }
