@@ -272,7 +272,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         UserQueryDTO userQueryDTO = new UserQueryDTO();
         userQueryDTO.setSearchText(sysUserRequest.getSearchText());
         userQueryDTO.setStatusFlag(sysUserRequest.getStatusFlag());
-        userQueryDTO.setOrgIdCondition(userQueryDTO.getOrgIdCondition());
+        userQueryDTO.setOrgIdCondition(sysUserRequest.getOrgIdCondition());
         userQueryDTO.setUserOrgIdList(userRoleDataScopeConfig.getUserOrgIdList());
 
         // 3. 执行查询
