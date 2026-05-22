@@ -3,6 +3,7 @@ package cn.stylefeng.roses.kernel.sys.api;
 import cn.stylefeng.roses.kernel.sys.api.pojo.user.UserOrgDTO;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -22,6 +23,16 @@ public interface SysUserOrgServiceApi {
      * @since 2023/6/11 21:07
      */
     UserOrgDTO getUserMainOrgInfo(Long userId);
+
+    /**
+     * 批量获取用户的主要任职信息
+     * <p>
+     * 返回Map，key为userId，value为主部门信息
+     *
+     * @author fengshuonan
+     * @since 2023/6/11 21:07
+     */
+    Map<Long, UserOrgDTO> getUserMainOrgInfoBatch(Set<Long> userIdList);
 
     /**
      * 获取用户绑定的组织机构列表，主要任职部门和次要任职部门都返回

@@ -3,7 +3,9 @@
 <mapper namespace="cn.stylefeng.roses.kernel.sys.modular.user.mapper.SysUserMapper">
 
     <select id="queryUserPageList" resultType="cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUser">
-        SELECT suser.user_id as userId,
+        SELECT
+        distinct
+        suser.user_id as userId,
         suser.real_name as realName,
         suser.phone as phone,
         suser.account as account,

@@ -31,9 +31,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static cn.stylefeng.roses.kernel.sys.modular.user.enums.SysUserOrgExceptionEnum.MAIN_FLAG_COUNT_ERROR;
@@ -210,6 +208,34 @@ public class SysUserOrgServiceImpl extends ServiceImpl<SysUserOrgMapper, SysUser
         // 获取到用户的主部门信息
         SysUserOrg sysUserOrg = sysUserOrgList.get(0);
         return UserOrgFactory.createUserOrgDetailInfo(sysUserOrg);
+    }
+
+    @Override
+    public Map<Long, UserOrgDTO> getUserMainOrgInfoBatch(Set<Long> userIdList) {
+
+        if (ObjectUtil.isEmpty(userIdList)) {
+            return new HashMap<>();
+        }
+
+        LambdaQueryWrapper<SysUserOrg> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.in(SysUserOrg::getUserId, userIdList);
+        queryWrapper.eq(SysUserOrg::getMainFlag, YesOrNotEnum.Y.getCode());
+        List<SysUserOrg> sysUserOrgList = this.list(queryWrapper);
+
+        // 部门为空，直接返回空Map
+        if (ObjectUtil.isEmpty(sysUserOrgList)) {
+            return new HashMap<>();
+        }
+
+        Map<Long, UserOrgDTO> resultMap = new HashMap<>();
+        for (SysUserOrg sysUserOrg : sysUserOrgList) {
+            // 如果同一个userId有多条主部门记录，只取第一条（兼容现有逻辑）
+            if (!resultMap.containsKey(sysUserOrg.getUserId())) {
+                resultMap.put(sysUserOrg.getUserId(), UserOrgFactory.createUserOrgDetailInfo(sysUserOrg));
+            }
+        }
+
+        return resultMap;
     }
 
     @Override

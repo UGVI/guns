@@ -279,8 +279,12 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         List<SysUser> sysUsers = this.getBaseMapper().queryUserPageList(page, userQueryDTO);
 
         // 4. 拼接用户的主部门信息
-        for (SysUser record : sysUsers) {
-            record.setUserOrgDTO(sysUserOrgService.getUserMainOrgInfo(record.getUserId()));
+        if (ObjectUtil.isNotEmpty(sysUsers)) {
+            Set<Long> userIdList = sysUsers.stream().map(SysUser::getUserId).collect(Collectors.toSet());
+            Map<Long, UserOrgDTO> userMainOrgMap = sysUserOrgService.getUserMainOrgInfoBatch(userIdList);
+            for (SysUser record : sysUsers) {
+                record.setUserOrgDTO(userMainOrgMap.get(record.getUserId()));
+            }
         }
 
         return PageResultFactory.createPageResult(page, sysUsers);
