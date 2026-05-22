@@ -2,4 +2,60 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="cn.stylefeng.roses.kernel.sys.modular.user.mapper.SysUserMapper">
 
+    <select id="queryUserPageList" resultType="cn.stylefeng.roses.kernel.sys.modular.user.entity.SysUser">
+        SELECT suser.user_id as userId,
+        suser.real_name as realName,
+        suser.phone as phone,
+        suser.account as account,
+        suser.employee_number as employeeNumber,
+        suser.email as email,
+        suser.sex as sex,
+        suser.status_flag as statusFlag,
+        suser.create_time as createTime
+        FROM sys_hr_organization org
+        INNER JOIN sys_user_org u_org ON org.org_id = u_org.org_id
+        INNER JOIN sys_user suser ON u_org.user_id = suser.user_id
+        WHERE
+        org.del_flag = 'N'
+        AND suser.del_flag = 'N'
+        AND suser.hidden_flag != 'Y'
+
+        <!-- 组织机构查询条件：支持指定机构及其所有子机构 -->
+        <choose>
+            <when test="param.orgIdCondition != null">
+                AND (
+                org.org_id = #{param.orgIdCondition}
+                OR
+                org.org_pids LIKE CONCAT('%[', #{param.orgIdCondition}, ']%')
+                )
+            </when>
+        </choose>
+
+        <!-- 数据权限：用户只能查看有权限的机构下的用户 -->
+        <if test="param.userOrgIdList != null and param.userOrgIdList.size() > 0">
+            AND org.org_id IN
+            <foreach collection="param.userOrgIdList" item="orgId" open="(" separator="," close=")">
+                #{orgId}
+            </foreach>
+        </if>
+
+        <!-- 用户状态查询 -->
+        <if test="param.statusFlag != null">
+            AND suser.status_flag = #{param.statusFlag}
+        </if>
+
+        <!-- 搜索关键字：匹配姓名、账号、手机号、邮箱、工号 -->
+        <if test="param.searchText != null and param.searchText != ''">
+            AND (
+            suser.real_name LIKE CONCAT('%', #{param.searchText}, '%')
+            OR suser.account LIKE CONCAT('%', #{param.searchText}, '%')
+            OR suser.phone LIKE CONCAT('%', #{param.searchText}, '%')
+            OR suser.email LIKE CONCAT('%', #{param.searchText}, '%')
+            OR suser.employee_number LIKE CONCAT('%', #{param.searchText}, '%')
+            )
+        </if>
+
+        ORDER BY suser.user_sort ASC
+    </select>
+
 </mapper>

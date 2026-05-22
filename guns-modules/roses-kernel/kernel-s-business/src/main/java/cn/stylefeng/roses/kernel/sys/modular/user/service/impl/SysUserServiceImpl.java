@@ -7,7 +7,6 @@ import cn.hutool.core.date.DateField;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.extra.spring.SpringUtil;
-import cn.stylefeng.roses.kernel.auth.api.TenantCodeGetApi;
 import cn.stylefeng.roses.kernel.auth.api.context.LoginContext;
 import cn.stylefeng.roses.kernel.auth.api.password.PasswordStoredEncryptApi;
 import cn.stylefeng.roses.kernel.auth.api.pojo.login.LoginUser;
@@ -17,6 +16,8 @@ import cn.stylefeng.roses.kernel.db.api.factory.PageFactory;
 import cn.stylefeng.roses.kernel.db.api.factory.PageResultFactory;
 import cn.stylefeng.roses.kernel.db.api.pojo.entity.BaseEntity;
 import cn.stylefeng.roses.kernel.db.api.pojo.page.PageResult;
+import cn.stylefeng.roses.kernel.db.mp.datascope.UserRoleDataScopeApi;
+import cn.stylefeng.roses.kernel.db.mp.datascope.config.DataScopeConfig;
 import cn.stylefeng.roses.kernel.db.mp.tenant.context.TenantSwitchContext;
 import cn.stylefeng.roses.kernel.db.mp.tenant.holder.TenantSwitchHolder;
 import cn.stylefeng.roses.kernel.dsctn.api.context.DataSourceContext;
@@ -39,6 +40,7 @@ import cn.stylefeng.roses.kernel.sys.modular.user.enums.SysUserExceptionEnum;
 import cn.stylefeng.roses.kernel.sys.modular.user.factory.SysUserCreateFactory;
 import cn.stylefeng.roses.kernel.sys.modular.user.factory.UserDataScopeFactory;
 import cn.stylefeng.roses.kernel.sys.modular.user.mapper.SysUserMapper;
+import cn.stylefeng.roses.kernel.sys.modular.user.pojo.dto.UserQueryDTO;
 import cn.stylefeng.roses.kernel.sys.modular.user.pojo.request.SysUserRequest;
 import cn.stylefeng.roses.kernel.sys.modular.user.pojo.response.PersonalInfo;
 import cn.stylefeng.roses.kernel.sys.modular.user.pojo.response.SysUserCertificateResponse;
@@ -82,9 +84,6 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Resource
     private FileInfoApi fileInfoApi;
 
-    @Resource
-    private TenantCodeGetApi tenantCodeGetApi;
-
     @Resource(name = "loginErrorCountCacheApi")
     private CacheOperatorApi<Integer> loginErrorCountCacheApi;
 
@@ -96,6 +95,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
     @Resource(name = "userInfoCache")
     private CacheOperatorApi<UserInfoDetailDTO> userInfoCache;
+
+    @Resource
+    private UserRoleDataScopeApi userRoleDataScopeApi;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -261,20 +263,27 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
     @Override
     public PageResult<SysUser> findPage(SysUserRequest sysUserRequest) {
-        LambdaQueryWrapper<SysUser> wrapper = createWrapper(sysUserRequest);
+        Page<SysUser> page = PageFactory.defaultPage();
 
-        // 只查询需要的字段
-        wrapper.select(SysUser::getUserId, SysUser::getRealName, SysUser::getPhone, SysUser::getAccount, SysUser::getSex, SysUser::getStatusFlag, BaseEntity::getCreateTime, SysUser::getEmployeeNumber);
+        // 1. 获取用户的数据范围
+        DataScopeConfig userRoleDataScopeConfig = userRoleDataScopeApi.getUserRoleDataScopeConfig();
 
-        // 分页查询
-        Page<SysUser> sysUserPage = this.page(PageFactory.defaultPage(), wrapper);
+        // 2. 转化组装查询条件参数QueryDTO
+        UserQueryDTO userQueryDTO = new UserQueryDTO();
+        userQueryDTO.setSearchText(sysUserRequest.getSearchText());
+        userQueryDTO.setStatusFlag(sysUserRequest.getStatusFlag());
+        userQueryDTO.setOrgIdCondition(userQueryDTO.getOrgIdCondition());
+        userQueryDTO.setUserOrgIdList(userRoleDataScopeConfig.getUserOrgIdList());
 
-        // 遍历查询结果，增加对用户部门信息的返回
-        for (SysUser record : sysUserPage.getRecords()) {
+        // 3. 执行查询
+        List<SysUser> sysUsers = this.getBaseMapper().queryUserPageList(page, userQueryDTO);
+
+        // 4. 拼接用户的主部门信息
+        for (SysUser record : sysUsers) {
             record.setUserOrgDTO(sysUserOrgService.getUserMainOrgInfo(record.getUserId()));
         }
 
-        return PageResultFactory.createPageResult(sysUserPage);
+        return PageResultFactory.createPageResult(page, sysUsers);
     }
 
     @Override
