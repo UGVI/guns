@@ -12,34 +12,35 @@
         suser.sex as sex,
         suser.status_flag as statusFlag,
         suser.create_time as createTime
-        FROM sys_hr_organization org
-        INNER JOIN sys_user_org u_org ON org.org_id = u_org.org_id
-        INNER JOIN sys_user suser ON u_org.user_id = suser.user_id
-        WHERE
-        org.del_flag = 'N'
-        AND suser.del_flag = 'N'
+        FROM sys_user suser
+        INNER JOIN sys_user_org u_org ON u_org.user_id = suser.user_id
+        WHERE suser.del_flag = 'N'
         AND suser.hidden_flag != 'Y'
 
         <!-- 组织机构查询条件：支持指定机构及其所有子机构 -->
         <choose>
             <when test="param.orgIdCondition != null">
-                AND (
-                org.org_id = #{param.orgIdCondition}
+                AND u_org.org_id IN
+                (
+                SELECT org_id
+                FROM sys_hr_organization
+                WHERE
+                org_id = #{param.orgIdCondition}
                 OR
-                org.org_pids LIKE CONCAT('%[', #{param.orgIdCondition}, ']%')
+                org_pids LIKE CONCAT('%[', #{param.orgIdCondition}, ']%')
                 )
             </when>
         </choose>
 
-        <!-- 数据权限：用户只能查看有权限的机构下的用户 -->
+        <!-- 数据权限 -->
         <if test="param.userOrgIdList != null and param.userOrgIdList.size() > 0">
-            AND org.org_id IN
+            AND u_org.org_id IN
             <foreach collection="param.userOrgIdList" item="orgId" open="(" separator="," close=")">
                 #{orgId}
             </foreach>
         </if>
 
-        <!-- 用户状态查询 -->
+        <!-- 状态 -->
         <if test="param.statusFlag != null">
             AND suser.status_flag = #{param.statusFlag}
         </if>
