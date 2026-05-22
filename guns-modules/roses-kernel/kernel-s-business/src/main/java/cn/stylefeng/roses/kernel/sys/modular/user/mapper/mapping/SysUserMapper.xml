@@ -47,11 +47,11 @@
         <!-- 搜索关键字：匹配姓名、账号、手机号、邮箱、工号 -->
         <if test="param.searchText != null and param.searchText != ''">
             AND (
-            suser.real_name LIKE CONCAT('%', #{param.searchText}, '%')
-            OR suser.account LIKE CONCAT('%', #{param.searchText}, '%')
-            OR suser.phone LIKE CONCAT('%', #{param.searchText}, '%')
-            OR suser.email LIKE CONCAT('%', #{param.searchText}, '%')
-            OR suser.employee_number LIKE CONCAT('%', #{param.searchText}, '%')
+            suser.real_name LIKE CONCAT(#{param.searchText}, '%')
+            OR suser.account LIKE CONCAT(#{param.searchText}, '%')
+            OR suser.phone LIKE CONCAT(#{param.searchText}, '%')
+            OR suser.email LIKE CONCAT(#{param.searchText}, '%')
+            OR suser.employee_number LIKE CONCAT(#{param.searchText}, '%')
             )
         </if>
 
