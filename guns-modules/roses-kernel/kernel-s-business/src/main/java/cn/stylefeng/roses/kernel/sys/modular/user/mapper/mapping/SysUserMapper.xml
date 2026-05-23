@@ -15,24 +15,27 @@
         suser.status_flag as statusFlag,
         suser.create_time as createTime
         FROM sys_user suser
-        INNER JOIN sys_user_org u_org ON u_org.user_id = suser.user_id
+
+        <!-- 只有存在机构条件时，才关联用户机构表 -->
+        <if test="(param.orgIdCondition != null) or (param.userOrgIdList != null and param.userOrgIdList.size() > 0)">
+            INNER JOIN sys_user_org u_org ON u_org.user_id = suser.user_id
+        </if>
+
         WHERE suser.del_flag = 'N'
         AND suser.hidden_flag != 'Y'
 
         <!-- 组织机构查询条件：支持指定机构及其所有子机构 -->
-        <choose>
-            <when test="param.orgIdCondition != null">
-                AND u_org.org_id IN
-                (
-                SELECT org_id
-                FROM sys_hr_organization
-                WHERE
-                org_id = #{param.orgIdCondition}
-                OR
-                org_pids LIKE CONCAT('%[', #{param.orgIdCondition}, ']%')
-                )
-            </when>
-        </choose>
+        <if test="param.orgIdCondition != null">
+            AND u_org.org_id IN
+            (
+            SELECT org_id
+            FROM sys_hr_organization
+            WHERE
+            org_id = #{param.orgIdCondition}
+            OR
+            org_pids LIKE CONCAT('%[', #{param.orgIdCondition}, ']%')
+            )
+        </if>
 
         <!-- 数据权限 -->
         <if test="param.userOrgIdList != null and param.userOrgIdList.size() > 0">
