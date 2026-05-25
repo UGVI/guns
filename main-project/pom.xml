@@ -20,6 +20,14 @@
 
     <dependencies>
 
+        <!-- 企业版整合包 -->
+        <dependency>
+            <groupId>com.javaguns.ent</groupId>
+            <artifactId>kernel-s-ent-integration</artifactId>
+            <version>${guns.version}</version>
+            <type>pom</type>
+        </dependency>
+
         <!-- Guns基础核心包 -->
         <dependency>
             <groupId>com.javaguns.roses</groupId>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.javaguns.ent</groupId>
+        <artifactId>enterprise-plugins</artifactId>
+        <version>8.4.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>kernel-s-ent-integration</artifactId>
+
+    <packaging>pom</packaging>
+
+    <dependencies>
+
+        <!-- API认证相关功能 -->
+        <dependency>
+            <groupId>com.javaguns.ent</groupId>
+            <artifactId>kernel-d-api-auth</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
+        <!-- 单点登录相关的功能 -->
+        <dependency>
+            <groupId>com.javaguns.ent</groupId>
+            <artifactId>kernel-d-sso</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
+        <!-- SaaS多租户 -->
+        <dependency>
+            <groupId>com.javaguns.ent</groupId>
+            <artifactId>kernel-d-saas</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
+        <!-- 三员管理 -->
+        <dependency>
+            <groupId>com.javaguns.ent</groupId>
+            <artifactId>kernel-d-sanyuan</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
+        <!-- 临时密码功能支持 -->
+        <dependency>
+            <groupId>com.javaguns.ent</groupId>
+            <artifactId>kernel-d-temp-secret</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
+        <!-- WebSocket功能支持 -->
+        <dependency>
+            <groupId>com.javaguns.ent</groupId>
+            <artifactId>kernel-d-websocket</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
+        <!-- 用户导入导出、机构的导入导出 -->
+        <dependency>
+            <groupId>com.javaguns.ent</groupId>
+            <artifactId>kernel-s-user-expand</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
+    </dependencies>
+
+</project>
