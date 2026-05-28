@@ -13,7 +13,8 @@
         suser.email as email,
         suser.sex as sex,
         suser.status_flag as statusFlag,
-        suser.create_time as createTime
+        suser.create_time as createTime,
+        suser.user_sort as userSort
         FROM sys_user suser
 
         <!-- 只有存在机构条件时，才关联用户机构表 -->
