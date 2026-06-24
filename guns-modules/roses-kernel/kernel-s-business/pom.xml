@@ -27,6 +27,13 @@
             <version>${guns.version}</version>
         </dependency>
 
+        <!-- 引入人员导入导出的包 -->
+        <dependency>
+            <groupId>com.javaguns.ent</groupId>
+            <artifactId>kernel-s-user-expand</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
         <!-- Redis可选依赖，项目不一定用Redis -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
