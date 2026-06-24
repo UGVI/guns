@@ -7,6 +7,7 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 用户所拥有的菜单信息
@@ -106,6 +107,12 @@ public class IndexUserMenuInfo implements AbstractTreeNode<IndexUserMenuInfo> {
      */
     @ChineseDescription("低代码具体业务id")
     private Long lowCodeBizId;
+
+    /**
+     * 拓展字段
+     */
+    @ChineseDescription("拓展字段")
+    private Map<String, Object> expandField;
 
     /**
      * 子级菜单

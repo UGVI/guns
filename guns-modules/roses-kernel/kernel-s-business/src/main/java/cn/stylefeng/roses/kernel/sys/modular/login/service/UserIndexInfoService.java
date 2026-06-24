@@ -438,6 +438,7 @@ public class UserIndexInfoService {
         indexUserMenuInfo.setAppDesignViewId(userMenuItem.getAppDesignViewId());
         indexUserMenuInfo.setLowCodeRenderType(userMenuItem.getLowCodeRenderType());
         indexUserMenuInfo.setLowCodeBizId(userMenuItem.getLowCodeBizId());
+        indexUserMenuInfo.setExpandField(userMenuItem.getExpandField());
         return indexUserMenuInfo;
     }
 }
