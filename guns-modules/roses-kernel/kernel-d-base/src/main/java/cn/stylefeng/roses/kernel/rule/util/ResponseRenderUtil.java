@@ -25,9 +25,7 @@
 package cn.stylefeng.roses.kernel.rule.util;
 
 import cn.hutool.core.util.CharsetUtil;
-import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
-import cn.hutool.core.util.URLUtil;
 import cn.hutool.http.ContentType;
 import cn.stylefeng.roses.kernel.rule.pojo.response.ErrorResponseData;
 import com.alibaba.fastjson.JSON;
@@ -35,9 +33,8 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
-import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 
 /**
  * http响应信息的直接渲染工具
@@ -91,9 +88,10 @@ public class ResponseRenderUtil {
      * @since 2021/7/1 15:01
      */
     public static void setRenderFileHeader(HttpServletResponse response, String fileName) {
-        final String charset = ObjectUtil.defaultIfNull(response.getCharacterEncoding(), CharsetUtil.UTF_8);
-        response.setHeader("Content-Disposition", StrUtil.format("attachment;filename={}", URLUtil.encode(fileName, Charset.forName(charset))));
+        response.setCharacterEncoding(CharsetUtil.UTF_8);
         response.setContentType("application/octet-stream; charset=utf-8");
+        String encodedFileName = URLEncoder.encode(fileName, StandardCharsets.UTF_8).replace("+", "%20");
+        response.setHeader("Content-Disposition", StrUtil.format("attachment; filename=\"{}\"; filename*=UTF-8''{}", fileName, encodedFileName));
     }
 
     /**
@@ -114,13 +112,10 @@ public class ResponseRenderUtil {
      */
     public static void setRenderExcelHeader(HttpServletResponse response, String fileName) {
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-        response.setCharacterEncoding("utf-8");
-        try {
-            fileName = URLEncoder.encode(fileName, "UTF-8").replaceAll("\\+", "%20");
-        } catch (UnsupportedEncodingException e) {
-            log.error("excel文件名编码错误！", e);
-        }
-        response.setHeader("Content-disposition", "attachment;filename*=utf-8''" + fileName + ".xlsx");
+        response.setCharacterEncoding(CharsetUtil.UTF_8);
+        String fullFileName = StrUtil.endWithIgnoreCase(fileName, ".xlsx") ? fileName : fileName + ".xlsx";
+        String encodedFileName = URLEncoder.encode(fullFileName, StandardCharsets.UTF_8).replace("+", "%20");
+        response.setHeader("Content-Disposition", StrUtil.format("attachment; filename=\"{}\"; filename*=UTF-8''{}", fullFileName, encodedFileName));
     }
 
 }
