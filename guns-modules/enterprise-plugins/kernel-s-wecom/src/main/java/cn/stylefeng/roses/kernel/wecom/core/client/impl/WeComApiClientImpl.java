@@ -21,8 +21,15 @@ import org.springframework.web.client.RestTemplate;
 @Component
 public class WeComApiClientImpl implements WeComApiClient {
 
-    /** 45033 限流时最大重试次数 */
+    /**
+     * 45033 限流时最大重试次数
+     */
     private static final int MAX_RETRIES = 3;
+
+    /**
+     * 响应体日志最大长度，超出部分截断（2 万+ 部门等场景避免日志刷屏）
+     */
+    private static final int LOG_RESPONSE_MAX_LENGTH = 512;
 
     private final RestTemplate restTemplate = new RestTemplate();
 
@@ -79,7 +86,9 @@ public class WeComApiClientImpl implements WeComApiClient {
     private String get(String url) {
         log.info("企业微信接口GET请求，url={}", url);
         String result = restTemplate.getForObject(url, String.class);
-        log.info("企业微信接口GET响应，result={}", result);
+        if (log.isInfoEnabled()) {
+            log.info("企业微信接口GET响应，{}", formatLogContent(result));
+        }
         return result;
     }
 
@@ -89,8 +98,29 @@ public class WeComApiClientImpl implements WeComApiClient {
         headers.setContentType(MediaType.APPLICATION_JSON);
         HttpEntity<String> entity = new HttpEntity<>(body, headers);
         String result = restTemplate.postForObject(url, entity, String.class);
-        log.info("企业微信接口POST响应，result={}", result);
+        if (log.isInfoEnabled()) {
+            log.info("企业微信接口POST响应，{}", formatLogContent(result));
+        }
         return result;
+    }
+
+    /**
+     * 格式化日志内容：过长时截断，仅做一次 length 判断，无 JSON 解析
+     *
+     * @param content 原始响应字符串
+     * @author fengshuonan
+     * @since 2026/06/28
+     */
+    private static String formatLogContent(String content) {
+        if (content == null) {
+            return "null";
+        }
+        int totalLength = content.length();
+        if (totalLength <= LOG_RESPONSE_MAX_LENGTH) {
+            return content;
+        }
+        return content.substring(0, LOG_RESPONSE_MAX_LENGTH)
+                + "...(truncated, total=" + totalLength + " chars)";
     }
 
     private void sleep(long millis) {

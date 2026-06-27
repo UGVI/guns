@@ -3,6 +3,7 @@ package cn.stylefeng.roses.kernel.wecom.modular.org.service.impl;
 import cn.hutool.core.collection.ListUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.stylefeng.roses.kernel.db.mp.tenant.holder.TenantSwitchHolder;
+import cn.stylefeng.roses.kernel.rule.enums.StatusEnum;
 import cn.stylefeng.roses.kernel.sys.modular.org.entity.HrOrganization;
 import cn.stylefeng.roses.kernel.sys.modular.org.mapper.HrOrganizationMapper;
 import cn.stylefeng.roses.kernel.wecom.core.client.WeComApiClient;
@@ -156,18 +157,14 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
             List<HrOrganization> toInsert = new ArrayList<>();
             List<HrOrganization> toUpdate = new ArrayList<>();
             int total = deptList.size();
-            int index = 0;
 
             for (WeComDepartment dept : deptList) {
-                index++;
                 String masterOrgId = String.valueOf(dept.getId());
                 Long orgId = wechatDeptIdToOrgIdMap.get(dept.getId());
                 HrOrganization org = orgMap.get(orgId);
                 HrOrganization existing = existingByMasterId.get(masterOrgId);
-                WeComOrgSyncActionEnum action;
 
                 if (existing == null) {
-                    action = WeComOrgSyncActionEnum.CREATE;
                     toInsert.add(org);
                     createdCount++;
                 } else {
@@ -175,8 +172,7 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
                     boolean contentChanged = isContentChanged(existing, org);
                     if (wasDeleted) {
                         org.setDelFlag(DEL_FLAG_NO);
-                        org.setStatusFlag(1);
-                        action = WeComOrgSyncActionEnum.RESTORE;
+                        org.setStatusFlag(StatusEnum.ENABLE.getCode());
                         toUpdate.add(org);
                         restoredCount++;
                         if (contentChanged) {
@@ -185,17 +181,12 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
                             unchangedCount++;
                         }
                     } else if (contentChanged) {
-                        action = WeComOrgSyncActionEnum.UPDATE;
                         toUpdate.add(org);
                         updatedCount++;
                     } else {
-                        action = WeComOrgSyncActionEnum.UNCHANGED;
                         unchangedCount++;
                     }
                 }
-
-                WeComOrgSyncItemVo itemVo = buildItemVo(dept, orgId, org.getOrgName(), action);
-                WeComOrgSyncProgressHelper.send(emitter, WeComOrgSyncEventTypeEnum.PROCESS_DEPARTMENT, "处理部门：" + dept.getName(), index, total, itemVo);
             }
 
             // 8. 写入数据库，每次只写500条
@@ -204,6 +195,7 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
                 List<List<HrOrganization>> split = ListUtil.split(toInsert, 500);
                 for (List<HrOrganization> hrOrganizations : split) {
                     hrOrganizationMapper.insertBatchSomeColumn(hrOrganizations);
+                    WeComOrgSyncProgressHelper.send(emitter, WeComOrgSyncEventTypeEnum.PERSIST, "分批写入数据，写入成功 " + hrOrganizations.size() + " 条");
                 }
             }
             for (HrOrganization org : toUpdate) {
