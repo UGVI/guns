@@ -1,6 +1,6 @@
 package cn.stylefeng.roses.kernel.wecom.config;
 
-import cn.stylefeng.roses.kernel.wecom.core.WeComProperties;
+import cn.stylefeng.roses.kernel.wecom.core.properties.WeComProperties;
 import jakarta.annotation.PreDestroy;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;

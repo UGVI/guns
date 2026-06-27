@@ -1,6 +1,6 @@
 package cn.stylefeng.roses.kernel.wecom.config;
 
-import cn.stylefeng.roses.kernel.wecom.core.WeComProperties;
+import cn.stylefeng.roses.kernel.wecom.core.properties.WeComProperties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
