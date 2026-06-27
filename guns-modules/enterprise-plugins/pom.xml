@@ -66,6 +66,9 @@
         <!--用户业务的拓展-->
         <module>kernel-s-user-expand</module>
 
+        <!--企业微信对接-->
+        <module>kernel-s-wecom</module>
+
         <!--企业版整合包-->
         <module>kernel-s-ent-integration</module>
 
