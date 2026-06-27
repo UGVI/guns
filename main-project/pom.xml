@@ -20,6 +20,12 @@
 
     <dependencies>
 
+        <dependency>
+            <groupId>com.javaguns.ent</groupId>
+            <artifactId>kernel-s-wecom</artifactId>
+            <version>${guns.version}</version>
+        </dependency>
+
         <!-- 企业版整合包 -->
         <dependency>
             <groupId>com.javaguns.ent</groupId>
