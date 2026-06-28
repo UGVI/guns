@@ -146,7 +146,9 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
                 orgMap.put(orgId, org);
             }
 
-            // 5.1 企微 order 大在前 -> 本系统 orgSort 小在前（仅映射企微同步数据，不改系统原有排序规则）
+            // 5.1 排序方向转换：企微 order「大在前」-> 本系统 orgSort「小在前」
+            //     必须在 resolveOrgParentId 之后调用（需要正确的 orgParentId 才能按同级分组），
+            //     且在 applyTreeMetadata 之前调用（BFS 构建树时会按 orgSort 升序遍历子节点）
             weComOrgTreeHelper.applyWeComSiblingSort(orgMap, weComReturnDeptList, wechatDeptIdToOrgIdMap);
 
             // 6. BFS 排序并计算 orgPids / orgLevel
@@ -378,6 +380,9 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
     /**
      * 针对BigDecimal进行数值比较，以免1.00 不等于 1
      *
+     * @param a 左侧值
+     * @param b 右侧值
+     * @return 两者均为 null 或数值相等时返回 true
      * @author fengshuonan
      * @since 2026/6/28 10:50
      */
