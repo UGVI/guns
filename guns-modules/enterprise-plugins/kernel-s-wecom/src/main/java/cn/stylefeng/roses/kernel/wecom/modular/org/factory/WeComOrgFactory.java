@@ -33,7 +33,8 @@ public class WeComOrgFactory {
         org.setOrgId(orgId);
         org.setOrgName(dept.getName());
         org.setOrgCode(String.valueOf(dept.getId()));
-        org.setOrgSort(dept.getOrder() != null ? BigDecimal.valueOf(Math.abs(dept.getOrder())) : BigDecimal.ZERO);
+        // orgSort 在同步流程中按同级分组统一映射（企微大在前 -> 系统小在前）
+        org.setOrgSort(BigDecimal.ZERO);
         org.setStatusFlag(1);
         org.setOrgType(dept.getParentid() == null || dept.getParentid() == 0 ? OrgTypeEnum.COMPANY.getCode() : OrgTypeEnum.DEPT.getCode());
         org.setMasterOrgId(String.valueOf(dept.getId()));

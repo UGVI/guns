@@ -146,6 +146,9 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
                 orgMap.put(orgId, org);
             }
 
+            // 5.1 企微 order 大在前 -> 本系统 orgSort 小在前（仅映射企微同步数据，不改系统原有排序规则）
+            weComOrgTreeHelper.applyWeComSiblingSort(orgMap, weComReturnDeptList, wechatDeptIdToOrgIdMap);
+
             // 6. BFS 排序并计算 orgPids / orgLevel
             WeComOrgSyncProgressHelper.send(emitter, WeComOrgSyncEventTypeEnum.BUILD_TREE, "正在构建组织树层级关系");
             applyTreeMetadata(orgMap);

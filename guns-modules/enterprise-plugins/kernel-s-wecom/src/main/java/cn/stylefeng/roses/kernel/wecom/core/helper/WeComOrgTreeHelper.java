@@ -2,11 +2,13 @@ package cn.stylefeng.roses.kernel.wecom.core.helper;
 
 import cn.stylefeng.roses.kernel.sys.modular.org.entity.HrOrganization;
 import cn.stylefeng.roses.kernel.sys.modular.org.mapper.HrOrganizationMapper;
+import cn.stylefeng.roses.kernel.wecom.core.pojo.response.WeComDepartment;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -51,6 +53,53 @@ public class WeComOrgTreeHelper {
             }
         }
         return result;
+    }
+
+    /**
+     * 将企微部门 order 映射为本系统 orgSort。
+     * <p>
+     * 企微规则：同级 order 越大越靠前；本系统：orgSort 越小越靠前。
+     * 按同级分组，按企微展示顺序依次赋 1、2、3…，仅影响本次同步的企微来源组织。
+     *
+     * @author fengshuonan
+     * @since 2026/06/28
+     */
+    public void applyWeComSiblingSort(Map<Long, HrOrganization> orgMap, List<WeComDepartment> deptList, Map<Integer, Long> wechatDeptIdToOrgIdMap) {
+        Map<Long, Long> weComOrderByOrgId = new HashMap<>();
+        for (WeComDepartment dept : deptList) {
+            Long orgId = wechatDeptIdToOrgIdMap.get(dept.getId());
+            if (orgId != null) {
+                long order = dept.getOrder() != null ? Math.abs(dept.getOrder()) : 0L;
+                weComOrderByOrgId.put(orgId, order);
+            }
+        }
+
+        Map<Long, List<HrOrganization>> siblingsByParent = orgMap.values().stream()
+                .collect(Collectors.groupingBy(HrOrganization::getOrgParentId));
+
+        for (List<HrOrganization> siblings : siblingsByParent.values()) {
+            siblings.sort(Comparator
+                    .comparing((HrOrganization org) -> weComOrderByOrgId.getOrDefault(org.getOrgId(),  0L))
+                    .reversed()
+                    .thenComparing(org -> parseWeComDeptId(org.getMasterOrgId())));
+
+            BigDecimal sort = BigDecimal.ONE;
+            for (HrOrganization org : siblings) {
+                org.setOrgSort(sort);
+                sort = sort.add(BigDecimal.ONE);
+            }
+        }
+    }
+
+    private int parseWeComDeptId(String masterOrgId) {
+        if (masterOrgId == null || masterOrgId.isEmpty()) {
+            return Integer.MAX_VALUE;
+        }
+        try {
+            return Integer.parseInt(masterOrgId);
+        } catch (NumberFormatException ex) {
+            return Integer.MAX_VALUE;
+        }
     }
 
     /**
