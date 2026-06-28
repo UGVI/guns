@@ -29,6 +29,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.stream.Collectors;
@@ -120,13 +121,13 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
             }
 
             // 拉倒数据为空，直接返回空
-            List<WeComDepartment> deptList = deptResponse.getDepartment();
-            if (deptList == null || deptList.isEmpty()) {
+            List<WeComDepartment> weComReturnDeptList = deptResponse.getDepartment();
+            if (weComReturnDeptList == null || weComReturnDeptList.isEmpty()) {
                 WeComOrgSyncResult emptyResult = buildResult(0, 0, 0, 0, 0, 0);
                 WeComOrgSyncProgressHelper.send(emitter, WeComOrgSyncEventTypeEnum.COMPLETE, "部门列表为空，无需同步", null, null, emptyResult);
                 return emptyResult;
             }
-            WeComOrgSyncProgressHelper.send(emitter, WeComOrgSyncEventTypeEnum.FETCH_DEPARTMENTS, "拉取完成，共 " + deptList.size() + " 个部门", null, deptList.size(), null);
+            WeComOrgSyncProgressHelper.send(emitter, WeComOrgSyncEventTypeEnum.FETCH_DEPARTMENTS, "拉取完成，共 " + weComReturnDeptList.size() + " 个部门", null, weComReturnDeptList.size(), null);
 
             // 3. 加载本地已同步的组织（含软删记录，便于恢复）
             WeComOrgSyncProgressHelper.send(emitter, WeComOrgSyncEventTypeEnum.LOAD_LOCAL, "正在加载本地已同步的组织机构");
@@ -134,14 +135,14 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
             WeComOrgSyncProgressHelper.send(emitter, WeComOrgSyncEventTypeEnum.LOAD_LOCAL, "本地已有 " + existingByMasterId.size() + " 条企微来源组织");
 
             // 4. 建立企微部门 id -> Guns orgId 映射（已存在则复用 orgId，保证幂等）
-            Map<Integer, Long> wechatDeptIdToOrgIdMap = buildWechatDeptIdToOrgIdMap(deptList, existingByMasterId);
+            Map<Integer, Long> wechatDeptIdToOrgIdMap = buildWechatDeptIdToOrgIdMap(weComReturnDeptList, existingByMasterId);
 
             // 5. 构建全部组织实体 key是Guns的orgId，value是Guns的HrOrganization
             Map<Long, HrOrganization> orgMap = new HashMap<>();
-            for (WeComDepartment dept : deptList) {
-                Long orgId = wechatDeptIdToOrgIdMap.get(dept.getId());
-                HrOrganization org = weComOrgConverter.toHrOrganization(dept, orgId);
-                resolveOrgParentId(org, dept, wechatDeptIdToOrgIdMap);
+            for (WeComDepartment weComDepartment : weComReturnDeptList) {
+                Long orgId = wechatDeptIdToOrgIdMap.get(weComDepartment.getId());
+                HrOrganization org = weComOrgConverter.toHrOrganization(weComDepartment, orgId);
+                resolveOrgParentId(org, weComDepartment, wechatDeptIdToOrgIdMap);
                 orgMap.put(orgId, org);
             }
 
@@ -156,11 +157,11 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
             int restoredCount = 0;
             List<HrOrganization> toInsert = new ArrayList<>();
             List<HrOrganization> toUpdate = new ArrayList<>();
-            int total = deptList.size();
+            int total = weComReturnDeptList.size();
 
-            for (WeComDepartment dept : deptList) {
-                String masterOrgId = String.valueOf(dept.getId());
-                Long orgId = wechatDeptIdToOrgIdMap.get(dept.getId());
+            for (WeComDepartment deptItem : weComReturnDeptList) {
+                String masterOrgId = String.valueOf(deptItem.getId());
+                Long orgId = wechatDeptIdToOrgIdMap.get(deptItem.getId());
                 HrOrganization org = orgMap.get(orgId);
                 HrOrganization existing = existingByMasterId.get(masterOrgId);
 
@@ -203,7 +204,7 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
             }
 
             // 9. 软删除企微侧已不存在的部门
-            Set<String> currentMasterIds = deptList.stream()
+            Set<String> currentMasterIds = weComReturnDeptList.stream()
                     .map(dept -> String.valueOf(dept.getId()))
                     .collect(Collectors.toSet());
             int removedCount = softRemoveObsoleteOrganizations(existingByMasterId, currentMasterIds, emitter);
@@ -307,7 +308,7 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
         return !Objects.equals(existing.getOrgName(), latest.getOrgName())
                 || !Objects.equals(existing.getOrgShortName(), latest.getOrgShortName())
                 || !Objects.equals(existing.getOrgCode(), latest.getOrgCode())
-                || !Objects.equals(existing.getOrgSort(), latest.getOrgSort())
+                || !bigDecimalEquals(existing.getOrgSort(), latest.getOrgSort())
                 || !Objects.equals(existing.getOrgType(), latest.getOrgType())
                 || !Objects.equals(existing.getMasterOrgParentId(), latest.getMasterOrgParentId())
                 || !Objects.equals(existing.getOrgParentId(), latest.getOrgParentId())
@@ -369,6 +370,22 @@ public class WeComModularOrgSyncServiceImpl implements WeComModularOrgSyncServic
         result.setRestoredCount(restored);
         result.setRemovedCount(removed);
         return result;
+    }
+
+    /**
+     * 针对BigDecimal进行数值比较，以免1.00 不等于 1
+     *
+     * @author fengshuonan
+     * @since 2026/6/28 10:50
+     */
+    private boolean bigDecimalEquals(BigDecimal a, BigDecimal b) {
+        if (a == null && b == null) {
+            return true;
+        }
+        if (a == null || b == null) {
+            return false;
+        }
+        return a.compareTo(b) == 0;
     }
 
 }
