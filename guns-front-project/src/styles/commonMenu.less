@@ -1,0 +1,95 @@
+.sidebar-content {
+  .ant-menu-inline {
+    border-right: 0;
+  }
+  .ant-menu {
+    --component-background: transparent !important;
+    --background-color-light: transparent !important;
+  }
+  .ant-menu-inline .ant-menu-item::after {
+    border-right: 0;
+  }
+  .ant-menu-submenu-selected {
+    color: #999;
+  }
+  .ant-menu-submenu-title {
+    font-size: 14px;
+    padding-left: 10px !important;
+    color: var(--default-text-color);
+    &:hover {
+      color: var(--default-text-color);
+    }
+  }
+  .ant-menu-item-selected {
+    color: #0f56d7 !important;
+    border-radius: 4px;
+    font-weight: 700 !important;
+    background: rgba(207, 221, 247, 0.35) !important;
+    .iconfont {
+      color: #0f56d7 !important;
+      font-weight: normal !important;
+    }
+  }
+  .ant-menu-item:active {
+    color: #0f56d7 !important;
+    border-radius: 4px;
+    font-weight: 500 !important;
+    background: rgba(207, 221, 247, 0.35) !important;
+    .iconfont {
+      color: #0f56d7 !important;
+    }
+  }
+  .ant-menu-item:hover {
+    background: var(--table-expanded-row-bg);
+    border-radius: 4px;
+  }
+  .ant-menu-item {
+    font-weight: 400;
+    color: var(--default-text-color);
+    padding-left: 20px !important;
+  }
+  .ant-menu-submenu {
+    border-top: 1px solid var(--border-color-split);
+  }
+  .ant-menu-inline {
+    background: transparent !important;
+  }
+  .ant-menu-inline {
+    border-inline-end: 0px !important;
+  }
+  .ant-menu-submenu:first-child {
+    border-top: 1px solid var(--table-expanded-row-bg);
+  }
+  .ant-menu-submenu-title:active {
+    background: var(--table-expanded-row-bg) !important;
+  }
+  .ant-menu-submenu-arrow {
+    display: none;
+  }
+}
+
+.guns-admin-sidebar-nav {
+  z-index: 120;
+  .ant-menu-item-selected {
+    background-color: var(--component-background);
+
+    .ant-menu-item-icon {
+      color: #3f78df;
+    }
+    .ant-menu-title-content {
+      color: #3f78df;
+    }
+
+    .ant-menu-item-icon + span {
+      color: #3f78df;
+    }
+  }
+  .guns-admin-sidebar-nav-menu > .ant-menu > .ant-menu-submenu.ant-menu-submenu-selected > .ant-menu-submenu-title {
+    background-color: var(--component-background) !important;
+    color: #3f78df !important;
+  }
+
+  .ant-menu-submenu-title:hover {
+    color: #03112B;
+  }
+}
