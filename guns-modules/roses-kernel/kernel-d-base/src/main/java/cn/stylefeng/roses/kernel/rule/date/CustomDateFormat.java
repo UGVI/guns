@@ -2,9 +2,9 @@ package cn.stylefeng.roses.kernel.rule.date;
 
 import cn.hutool.core.util.StrUtil;
 
-import java.text.DateFormat;
 import java.text.FieldPosition;
 import java.text.ParsePosition;
+import java.text.SimpleDateFormat;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
@@ -16,7 +16,7 @@ import java.util.TimeZone;
  * @author fengshuonan
  * @since 2024/4/30 13:39
  */
-public class CustomDateFormat extends DateFormat {
+public class CustomDateFormat extends SimpleDateFormat {
 
     private static final DateTimeFormatter FORMAT_YYYY_MM = DateTimeFormatter.ofPattern("yyyy-MM");
     private static final DateTimeFormatter FORMAT_YYYY_MM_DD = DateTimeFormatter.ofPattern("yyyy-MM-dd");
@@ -31,6 +31,11 @@ public class CustomDateFormat extends DateFormat {
     private static final String YYYY_MM_DD_HH_MM_SS_SSS = "^\\d{4}-\\d{1,2}-\\d{1,2} \\d{1,2}:\\d{1,2}:\\d{1,2}\\.\\d{3}$";
 
     private ZoneId zoneId = ZoneId.systemDefault();
+
+    public CustomDateFormat() {
+        super("yyyy-MM-dd HH:mm:ss");
+        this.zoneId = getTimeZone().toZoneId();
+    }
 
     @Override
     public void setTimeZone(TimeZone zone) {
