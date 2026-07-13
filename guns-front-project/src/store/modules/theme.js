@@ -1,18 +1,18 @@
 /**
  * 主题状态管理
  */
-import { defineStore } from 'pinia';
-import { changeColor } from '@/utils/common/theme-util';
+import {defineStore} from 'pinia';
+import {changeColor} from '@/utils/common/theme-util';
 import {
-  screenWidth,
-  screenHeight,
-  contentWidth,
-  contentHeight,
-  WEAK_CLASS,
   BODY_LIMIT_CLASS,
-  DISABLES_CLASS
+  contentHeight,
+  contentWidth,
+  DISABLES_CLASS,
+  screenHeight,
+  screenWidth,
+  WEAK_CLASS
 } from '@/components/layout/util';
-import { TAB_KEEP_ALIVE, KEEP_ALIVE_EXCLUDES, THEME_STORE_NAME } from '@/config/setting';
+import {KEEP_ALIVE_EXCLUDES, TAB_KEEP_ALIVE, THEME_STORE_NAME} from '@/config/setting';
 
 /**
  * state 默认值
@@ -33,11 +33,11 @@ const DEFAULT_STATE = Object.freeze({
   // 顶栏风格: light(亮色), dark(暗色), primary(主色)
   headStyle: 'light',
   // 侧栏风格: light(亮色), dark(暗色)
-  sideStyle: 'dark',
+  sideStyle: 'light',
   // 布局风格: side(默认), mix(混合导航), top(顶栏导航)
   layoutStyle: 'side',
   // 侧栏菜单风格: default(默认), mix(双排侧栏)
-  sideMenuStyle: 'mix',
+  sideMenuStyle: 'default',
   // 页签风格: default(默认), dot(圆点), card(卡片)
   tabStyle: 'default',
   // 是否固定主体
