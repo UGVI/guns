@@ -31,7 +31,7 @@
         <module>kernel-d-api-auth</module>
 
         <!--pdf操作，word操作等-->
-        <module>kernel-d-conversion</module>
+<!--        <module>kernel-d-conversion</module>-->
 
         <!--微服务模块-->
         <module>kernel-d-micro</module>
